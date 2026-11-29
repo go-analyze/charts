@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 600"><path d="M 0 0
+L 800 0
+L 800 600
+L 0 600
+L 0 0" style="stroke:none;fill:white"/><path d="M 299 19
+L 329 19" style="stroke-width:3;stroke:rgb(84,112,198);fill:none"/><circle cx="314" cy="19" r="5" style="stroke-width:3;stroke:rgb(84,112,198);fill:rgb(84,112,198)"/><text x="331" y="25" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Series A</text><path d="M 411 19
+L 441 19" style="stroke-width:3;stroke:rgb(145,204,117);fill:none"/><circle cx="426" cy="19" r="5" style="stroke-width:3;stroke:rgb(145,204,117);fill:rgb(145,204,117)"/><text x="443" y="25" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Series B</text><text x="9" y="52" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">2</text><text x="9" y="310" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">1</text><text x="9" y="569" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">0</text><path d="M 25 46
+L 790 46" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 25 305
+L 790 305" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 29 565
+L 790 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 29 570
+L 29 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 282 570
+L 282 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 536 570
+L 536 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 790 570
+L 790 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><text x="142" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Jan</text><text x="396" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Feb</text><text x="649" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Mar</text><circle cx="409" cy="305" r="60" style="stroke-width:12;stroke:rgb(70,70,70);fill:none"/><path d="M 343 371
+L 475 239" style="stroke-width:12;stroke:rgb(70,70,70);fill:none"/></svg>

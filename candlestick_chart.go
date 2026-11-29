@@ -226,29 +226,8 @@ func (k *candlestickChart) renderChart(result *defaultRenderResult) (Box, error)
 			sectionWidth := divideValues[j+1] - divideValues[j]
 
 			// Calculate margins and positioning exactly like bar charts
-			var groupMargin, candleMargin, candleWidth int
-			if seriesList.len() == 1 {
-				// Single series: use simple centering
-				groupMargin = 0
-				candleMargin = 0
-				candleWidth = candleWidthPerSeries
-			} else {
-				// Multiple series: use bar chart margin calculation logic
-				groupMargin, candleMargin, candleWidth =
-					calculateGroupMarginsAndSize(seriesList.len(), sectionWidth,
-						candleWidthPerSeries, resolveBarMarginPixels(opt.CandleMargin, sectionWidth))
-			}
-
-			var centerX int
-			if seriesList.len() == 1 {
-				// Single series: center in the time period section
-				centerX = divideValues[j] + sectionWidth/2
-			} else {
-				// Multiple series: use exact bar chart positioning formula
-				// x = divideValues[j] + margin + index*(barWidth+barMargin)
-				x := divideValues[j] + groupMargin + seriesIndex*(candleWidth+candleMargin)
-				centerX = x + candleWidth/2
-			}
+			centerX, candleWidth := glyphSlotMetrics(divideValues[j], sectionWidth,
+				seriesList.len(), candleWidthPerSeries, opt.CandleMargin, seriesIndex)
 			seriesCenterValues[seriesIndex][j] = centerX
 
 			if !validateOHLCData(ohlc) { // if invalid mark as null and skip
@@ -261,16 +240,10 @@ func (k *candlestickChart) renderChart(result *defaultRenderResult) (Box, error)
 				continue
 			}
 
-			leftX := centerX - candleWidth/2
-			rightX := centerX + candleWidth/2
-
 			highY := yRange.getRestHeight(ohlc.High)
 			lowY := yRange.getRestHeight(ohlc.Low)
 			openY := yRange.getRestHeight(ohlc.Open)
 			closeY := yRange.getRestHeight(ohlc.Close)
-
-			bodyTop := min(openY, closeY)
-			bodyBottom := max(openY, closeY)
 
 			// Determine colors and style
 			isBullish := ohlc.Close >= ohlc.Open
@@ -291,7 +264,7 @@ func (k *candlestickChart) renderChart(result *defaultRenderResult) (Box, error)
 				wickColor = bodyColor
 			}
 
-			// Draw high-low wick (if enabled)
+			// Draw the candlestick glyph, spanning whiskers to High/Low and body Open to Close
 			showWicks := !flagIs(false, opt.ShowWicks)
 			if series.ShowWicks != nil {
 				showWicks = *series.ShowWicks
@@ -300,66 +273,36 @@ func (k *candlestickChart) renderChart(result *defaultRenderResult) (Box, error)
 			if wickWidth <= 0 {
 				wickWidth = 1.0
 			}
-			if showWicks {
-				if highY < bodyTop {
-					seriesPainter.LineStroke([]Point{
-						{X: centerX, Y: highY},
-						{X: centerX, Y: bodyTop},
-					}, wickColor, wickWidth)
-				}
-				if lowY > bodyBottom {
-					seriesPainter.LineStroke([]Point{
-						{X: centerX, Y: bodyBottom},
-						{X: centerX, Y: lowY},
-					}, wickColor, wickWidth)
-				}
-
-				// Calculate cap width (based on series candle width)
-				capWidth := candleWidthPerSeries / 4
-				if capWidth < 1 {
-					capWidth = 1
-				}
-
-				// Draw horizontal cap at high point
-				seriesPainter.LineStroke([]Point{
-					{X: centerX - capWidth, Y: highY},
-					{X: centerX + capWidth, Y: highY},
-				}, wickColor, wickWidth)
-
-				// Draw horizontal cap at low point
-				seriesPainter.LineStroke([]Point{
-					{X: centerX - capWidth, Y: lowY},
-					{X: centerX + capWidth, Y: lowY},
-				}, wickColor, wickWidth)
+			glyph := boxGlyph{
+				centerX:         centerX,
+				width:           candleWidth,
+				highY:           highY,
+				lowY:            lowY,
+				bodyTopY:        min(openY, closeY),
+				bodyBottomY:     max(openY, closeY),
+				drawWhiskers:    showWicks,
+				drawCaps:        showWicks, // caps always accompany wicks
+				capHalfWidth:    candleWidthPerSeries / 4,
+				bodyStroke:      bodyColor,
+				whiskerColor:    wickColor,
+				whiskerWidth:    wickWidth,
+				bodyStrokeWidth: wickWidth,
 			}
-
-			// Draw open-close body based on style
-			if bodyTop == bodyBottom { // Doji (open == close)
-				// Draw thin line instead of rectangle
-				seriesPainter.LineStroke([]Point{
-					{X: leftX, Y: bodyTop},
-					{X: rightX, Y: bodyTop},
-				}, bodyColor, 1.0)
-			} else {
-				switch candleStyle {
-				case CandleStyleFilled:
-					seriesPainter.FilledRect(leftX, bodyTop, rightX, bodyBottom,
-						bodyColor, bodyColor, 0.0)
-
-				case CandleStyleTraditional:
-					if isBullish { // Hollow body for bullish
-						seriesPainter.FilledRect(leftX, bodyTop, rightX, bodyBottom,
-							ColorTransparent, bodyColor, wickWidth)
-					} else { // Filled body for bearish
-						seriesPainter.FilledRect(leftX, bodyTop, rightX, bodyBottom,
-							bodyColor, bodyColor, 0.0)
-					}
-
-				case CandleStyleOutline:
-					seriesPainter.FilledRect(leftX, bodyTop, rightX, bodyBottom,
-						ColorTransparent, bodyColor, wickWidth)
+			switch candleStyle {
+			case CandleStyleTraditional:
+				if isBullish { // Hollow body for bullish
+					glyph.bodyFill = ColorTransparent
+				} else { // Filled body for bearish
+					glyph.bodyFill = bodyColor
+					glyph.bodyStrokeWidth = 0.0
 				}
+			case CandleStyleOutline:
+				glyph.bodyFill = ColorTransparent
+			default: // CandleStyleFilled
+				glyph.bodyFill = bodyColor
+				glyph.bodyStrokeWidth = 0.0
 			}
+			renderBoxGlyph(seriesPainter, glyph)
 
 			// Store points for all OHLC values for mark points
 			seriesClosePoints[seriesIndex][j] = Point{X: centerX, Y: closeY}
@@ -397,99 +340,51 @@ func (k *candlestickChart) renderChart(result *defaultRenderResult) (Box, error)
 		}
 		seriesColor := opt.Theme.GetSeriesColor(seriesThemeIndex)
 
-		ohlcComponents := []struct {
-			markLine    SeriesMarkLine
-			markPoint   SeriesMarkPoint
-			trendLines  []SeriesTrendLine
-			extractFunc func(*CandlestickSeries) []float64
-			points      []Point
-		}{
+		// Handle mark lines, mark points, and trend lines for each series and OHLC component
+		components := []componentMarkSet{
 			{
 				markLine:    series.OpenMarkLine,
 				markPoint:   series.OpenMarkPoint,
 				trendLines:  series.OpenTrendLine,
-				extractFunc: (*CandlestickSeries).ExtractOpenPrices,
+				extractFunc: series.ExtractOpenPrices,
 				points:      seriesOpenPoints[seriesIndex],
 			},
 			{
 				markLine:    series.HighMarkLine,
 				markPoint:   series.HighMarkPoint,
 				trendLines:  series.HighTrendLine,
-				extractFunc: (*CandlestickSeries).ExtractHighPrices,
+				extractFunc: series.ExtractHighPrices,
 				points:      seriesHighPoints[seriesIndex],
 			},
 			{
 				markLine:    series.LowMarkLine,
 				markPoint:   series.LowMarkPoint,
 				trendLines:  series.LowTrendLine,
-				extractFunc: (*CandlestickSeries).ExtractLowPrices,
+				extractFunc: series.ExtractLowPrices,
 				points:      seriesLowPoints[seriesIndex],
 			},
 			{
 				markLine:    series.CloseMarkLine,
 				markPoint:   series.CloseMarkPoint,
 				trendLines:  series.CloseTrendLine,
-				extractFunc: (*CandlestickSeries).ExtractClosePrices,
+				extractFunc: series.ExtractClosePrices,
 				points:      seriesClosePoints[seriesIndex],
 			},
 		}
 
-		for _, component := range ohlcComponents {
-			var values []float64
-
-			// Handle mark lines
-			if seriesMarks := component.markLine.Lines.filterGlobal(false); len(seriesMarks) > 0 {
-				if values == nil {
-					values = component.extractFunc(series)
-				}
-				markLineValueFormatter := getPreferredValueFormatter(component.markLine.ValueFormatter,
-					series.Label.ValueFormatter, opt.ValueFormatter)
-				markLinePainter.add(markLineRenderOption{
-					fillColor:      seriesColor,
-					fontColor:      opt.Theme.GetMarkTextColor(),
-					strokeColor:    seriesColor,
-					font:           getPreferredFont(series.Label.FontStyle.Font),
-					marklines:      seriesMarks,
-					seriesValues:   values,
-					axisRange:      yRange,
-					valueFormatter: markLineValueFormatter,
-				})
-			}
-
-			// Handle mark points
-			if seriesMarks := component.markPoint.Points.filterGlobal(false); len(seriesMarks) > 0 {
-				if values == nil {
-					values = component.extractFunc(series)
-				}
-				markPointValueFormatter := getPreferredValueFormatter(component.markPoint.ValueFormatter,
-					series.Label.ValueFormatter, opt.ValueFormatter)
-				markPointPainter.add(markPointRenderOption{
-					fillColor:          seriesColor,
-					font:               getPreferredFont(series.Label.FontStyle.Font),
-					symbolSize:         component.markPoint.SymbolSize,
-					points:             component.points,
-					markpoints:         seriesMarks,
-					seriesValues:       values,
-					valueFormatter:     markPointValueFormatter,
-					seriesLabelPainter: allLabelPainters[seriesIndex],
-				})
-			}
-
-			// Handle trend lines
-			if len(component.trendLines) > 0 {
-				if values == nil {
-					values = component.extractFunc(series)
-				}
-				trendLinePainter.add(trendLineRenderOption{
-					defaultStrokeColor: opt.Theme.GetSeriesTrendColor(seriesThemeIndex),
-					xValues:            seriesCenterValues[seriesIndex],
-					seriesValues:       values,
-					axisRange:          yRange,
-					trends:             component.trendLines,
-					dashed:             false, // Default for candlestick charts
-				})
-			}
-		}
+		queueComponentMarkRenderers(markPointPainter, markLinePainter, trendLinePainter,
+			components, componentMarkStyle{
+				theme:               opt.Theme,
+				seriesColor:         seriesColor,
+				trendColor:          opt.Theme.GetSeriesTrendColor(seriesThemeIndex),
+				font:                getPreferredFont(series.Label.FontStyle.Font),
+				labelValueFormatter: series.Label.ValueFormatter,
+				chartValueFormatter: opt.ValueFormatter,
+				axisRange:           yRange,
+				xValues:             seriesCenterValues[seriesIndex],
+				labelPainter:        allLabelPainters[seriesIndex],
+				dashedTrendLines:    false, // Default for candlestick charts
+			})
 	}
 
 	if err := doRender(rendererList...); err != nil {

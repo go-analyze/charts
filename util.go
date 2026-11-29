@@ -23,6 +23,20 @@ func flagIs(is bool, flag *bool) bool {
 	return *flag == is
 }
 
+// quantile returns the linear-interpolated percentile of a sorted slice.
+func quantile(sorted []float64, p float64) float64 {
+	if len(sorted) == 1 {
+		return sorted[0]
+	}
+	pos := p * float64(len(sorted)-1)
+	lower := int(math.Floor(pos))
+	upper := int(math.Ceil(pos))
+	if lower == upper {
+		return sorted[lower]
+	}
+	return sorted[lower] + (sorted[upper]-sorted[lower])*(pos-float64(lower))
+}
+
 func ceilFloatToInt(value float64) int {
 	if value >= float64(math.MaxInt) {
 		return math.MaxInt

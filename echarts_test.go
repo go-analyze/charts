@@ -865,6 +865,61 @@ func TestEChartsViolinMultiValue(t *testing.T) {
 	})
 }
 
+func TestEChartsBoxplotMultiValue(t *testing.T) {
+	t.Parallel()
+
+	t.Run("keeps_tuple_order", func(t *testing.T) {
+		_, chartOpt := mustParseEChartsOption(t,
+			`{"series": [{"type": "boxplot", "data": [[10, 20, 30, 40, 50], [12, 22, 32, 42, 52]]}]}`)
+		reconstructed := filterSeriesList[BoxSeriesList](chartOpt.SeriesList, ChartTypeBox)
+		require.Len(t, reconstructed, 1)
+		// ECharts [min, Q1, median, Q3, max] matches the internal field order directly
+		assert.Equal(t, []BoxData{
+			{Min: 10, Q1: 20, Median: 30, Q3: 40, Max: 50},
+			{Min: 12, Q1: 22, Median: 32, Q3: 42, Max: 52},
+		}, reconstructed[0].Data)
+	})
+
+	t.Run("flat_scalars_degenerate", func(t *testing.T) {
+		_, chartOpt := mustParseEChartsOption(t,
+			`{"series": [{"type": "boxplot", "data": [10, 20]}]}`)
+		reconstructed := filterSeriesList[BoxSeriesList](chartOpt.SeriesList, ChartTypeBox)
+		require.Len(t, reconstructed, 1)
+		assert.Equal(t, []BoxData{
+			{Min: 10, Q1: 10, Median: 10, Q3: 10, Max: 10},
+			{Min: 20, Q1: 20, Median: 20, Q3: 20, Max: 20},
+		}, reconstructed[0].Data)
+	})
+
+	t.Run("null_item_null_box", func(t *testing.T) {
+		_, chartOpt := mustParseEChartsOption(t,
+			`{"series": [{"type": "boxplot", "data": [[10, 20, 30, 40, 50], null]}]}`)
+		reconstructed := filterSeriesList[BoxSeriesList](chartOpt.SeriesList, ChartTypeBox)
+		require.Len(t, reconstructed, 1)
+		null := GetNullValue()
+		assert.Equal(t, []BoxData{
+			{Min: 10, Q1: 20, Median: 30, Q3: 40, Max: 50},
+			{Min: null, Q1: null, Median: null, Q3: null, Max: null},
+		}, reconstructed[0].Data)
+	})
+
+	t.Run("yaxis_and_marks_flow", func(t *testing.T) {
+		_, chartOpt := mustParseEChartsOption(t, `{"series": [{
+			"type": "boxplot", "yAxisIndex": 1,
+			"markPoint": {"data": [{"type": "max"}]},
+			"markLine": {"data": [{"type": "min"}]},
+			"label": {"show": true},
+			"data": [[10, 20, 30, 40, 50]]}]}`)
+		reconstructed := filterSeriesList[BoxSeriesList](chartOpt.SeriesList, ChartTypeBox)
+		require.Len(t, reconstructed, 1)
+		assert.Equal(t, 1, reconstructed[0].YAxisIndex)
+		// all marks default to the median component, matching candlestick close routing
+		assert.Equal(t, SeriesMarkList{{Type: "max"}}, reconstructed[0].MedianMarkPoint.Points)
+		assert.Equal(t, SeriesMarkList{{Type: "min"}}, reconstructed[0].MedianMarkLine.Lines)
+		require.NotNil(t, reconstructed[0].Label.Show)
+	})
+}
+
 func TestEChartsSeriesSymbols(t *testing.T) {
 	t.Parallel()
 
@@ -1590,6 +1645,24 @@ func TestRenderEChartsToSVG(t *testing.T) {
 					"name": "Dist",
 					"type": "violin",
 					"data": [[2, 8], [1, 6], [5], null, [4, 9]]
+				}]
+			}`,
+		},
+		{
+			name: "boxplot",
+			jsonData: `{
+				"title": { "text": "Boxplot" },
+				"xAxis": { "type": "category", "data": ["A", "B", "C", "D"] },
+				"series": [{
+					"name": "Dist",
+					"type": "boxplot",
+					"markPoint": { "data": [{ "type": "max" }] },
+					"data": [
+						[20, 40, 55, 70, 90],
+						[10, 30, 45, 60, 80],
+						null,
+						[15, 45, 60, 75, 95]
+					]
 				}]
 			}`,
 		},
