@@ -593,6 +593,10 @@ func (esList *EChartsSeriesList) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// echartsTypeBoxplot is the ECharts series type for box plots; the library's
+// ChartTypeBox constant is "box", so a separate alias is needed to match.
+const echartsTypeBoxplot = "boxplot"
+
 // ToSeriesList converts the ECharts series into native series, erroring when the
 // configuration cannot be represented (notably mixed stacked and unstacked series).
 func (esList EChartsSeriesList) ToSeriesList() (GenericSeriesList, error) {
@@ -651,6 +655,29 @@ func (esList EChartsSeriesList) ToSeriesList() (GenericSeriesList, error) {
 			}
 			seriesList = append(seriesList, GenericSeries{
 				Type:       item.Type,
+				Values:     values,
+				YAxisIndex: item.YAxisIndex,
+				Label:      item.Label.makeLabel(item.Name, nil),
+				Name:       item.Name,
+				MarkPoint:  item.MarkPoint.ToSeriesMarkPoint(),
+				MarkLine:   item.MarkLine.ToSeriesMarkLine(),
+			})
+		case ChartTypeBox, echartsTypeBoxplot:
+			// flatten full tuples, ECharts [min, Q1, median, Q3, max] matches the
+			// library's internal field order directly with no reorder needed
+			var values []float64
+			for _, dataItem := range item.Data {
+				v := dataItem.Value.values
+				if len(v) >= 5 {
+					values = append(values, v[0], v[1], v[2], v[3], v[4])
+				} else {
+					// single value or null: degenerate box with all five extents equal
+					first := dataItem.Value.First()
+					values = append(values, first, first, first, first, first)
+				}
+			}
+			seriesList = append(seriesList, GenericSeries{
+				Type:       ChartTypeBox,
 				Values:     values,
 				YAxisIndex: item.YAxisIndex,
 				Label:      item.Label.makeLabel(item.Name, nil),

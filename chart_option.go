@@ -55,6 +55,8 @@ type ChartOption struct {
 	// (0.0–1.0, auto by default). BarSize takes priority over margin.
 	BarMargin *float64
 
+	// TODO - ChartOption does not yet expose box-specific options: ShowWhiskers, ShowCaps
+
 	// TODO - ChartOption does not yet expose violin-specific options: ShowSpine, SpineWidth, ViolinWidth
 
 	// Radius is the target radius for pie and radar charts. Default is "40%".
@@ -332,6 +334,13 @@ func FunnelRender(values []float64, opts ...OptionFunc) (*Painter, error) {
 func CandleStickRender(values [][]OHLCData, opts ...OptionFunc) (*Painter, error) {
 	return Render(ChartOption{
 		SeriesList: NewSeriesListCandlestick(values).ToGenericSeriesList(),
+	}, opts...)
+}
+
+// BoxRender renders a box (box-and-whisker) chart.
+func BoxRender(values [][]BoxData, opts ...OptionFunc) (*Painter, error) {
+	return Render(ChartOption{
+		SeriesList: NewSeriesListBox(values).ToGenericSeriesList(),
 	}, opts...)
 }
 

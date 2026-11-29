@@ -653,6 +653,7 @@ func Render(opt ChartOption, opts ...OptionFunc) (*Painter, error) {
 	scatterSeriesList := filterSeriesList[ScatterSeriesList](opt.SeriesList, ChartTypeScatter)
 	barSeriesList := filterSeriesList[BarSeriesList](opt.SeriesList, ChartTypeBar)
 	candlestickSeries := filterSeriesList[CandlestickSeriesList](opt.SeriesList, ChartTypeCandlestick)
+	boxSeriesList := filterSeriesList[BoxSeriesList](opt.SeriesList, ChartTypeBox)
 	horizontalBarSeriesList := filterSeriesList[BarSeriesList](opt.SeriesList, ChartTypeHorizontalBar)
 	pieSeriesList := filterSeriesList[PieSeriesList](opt.SeriesList, ChartTypePie)
 	doughnutSeriesList := filterSeriesList[DoughnutSeriesList](opt.SeriesList, ChartTypeDoughnut)
@@ -683,7 +684,7 @@ func Render(opt ChartOption, opts ...OptionFunc) (*Painter, error) {
 	// boundary gap must be resolved here as it's shared between the axis and the chart handlers
 	// TODO - BoundaryGap behavior may not be accurate for chart types which conditionally select the default behavior
 	if opt.XAxis.BoundaryGap == nil {
-		if len(barSeriesList) != 0 || len(candlestickSeries) != 0 {
+		if len(barSeriesList) != 0 || len(candlestickSeries) != 0 || len(boxSeriesList) != 0 {
 			if len(lineSeriesList) != 0 || len(scatterSeriesList) != 0 {
 				opt.XAxis.BoundaryGap = Ptr(true) // align points to the bar / candle slot centers
 			}
@@ -837,6 +838,23 @@ func Render(opt ChartOption, opts ...OptionFunc) (*Painter, error) {
 				SeriesList:     candlestickSeries,
 				CandleWidth:    opt.BarSize,
 				WickWidth:      1.0,
+				ValueFormatter: opt.ValueFormatter,
+			}).renderChart(renderResult)
+			return err
+		})
+	}
+
+	// box chart
+	if len(boxSeriesList) != 0 {
+		handler.Add(func() error {
+			_, err := newBoxChart(p, BoxChartOption{
+				Theme:          opt.Theme,
+				XAxis:          opt.XAxis,
+				YAxis:          opt.YAxis,
+				SeriesList:     boxSeriesList,
+				BoxWidth:       opt.BarSize,
+				WhiskerWidth:   1.0,
+				BoxMargin:      opt.BarMargin,
 				ValueFormatter: opt.ValueFormatter,
 			}).renderChart(renderResult)
 			return err

@@ -15,6 +15,8 @@ For most use cases the `Painter API` is recommended. In our examples we demonstr
 * [bar_chart-3-label_position-round_caps](./1-Painter/bar_chart-3-label_position-round_caps) - Showing the different label positions and rounded caps.
 * [bar_chart-4-mark](./1-Painter/bar_chart-4-mark) - Bar chart with included mark points and mark lines.
 * [bar_chart-5-stacked](./1-Painter/bar_chart-5-stacked) - A bar chart with "Stacked" series enabled, collapsing the bars into a single layered bar.
+* [box_chart-1-basic](./1-Painter/box_chart-1-basic) - Basic box chart with pre-computed summary statistics per group.
+* [box_chart-2-from_samples](./1-Painter/box_chart-2-from_samples) - Box chart with multiple series built from raw sample data, showing outlier dots, median labels and mark points, and a median trend line.
 * [candlestick_chart-1-basic](./1-Painter/candlestick_chart-1-basic) - Basic candlestick chart.
 * [candlestick_chart-2-multiple_series](./1-Painter/candlestick_chart-2-multiple_series) - Candlestick chart with multiple series and varied candle styles.
 * [candlestick_chart-3-bollinger_bands](./1-Painter/candlestick_chart-3-bollinger_bands) - Candlestick chart with Bollinger Bands overlaid.

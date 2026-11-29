@@ -78,6 +78,8 @@ type GenericSeries struct {
 	// Values provides the series data values.
 	// For ChartTypeCandlestick, the Values field must contain OHLC data encoded as groups of 4 consecutive
 	// float64 values: [Open, High, Low, Close, ...]. For N candlesticks, Values must have exactly N*4 elements.
+	// For ChartTypeBox, Values encodes box summaries as groups of 5 consecutive float64 values:
+	// [Min, Q1, Median, Q3, Max, ...]. For N boxes, Values must have exactly N*5 elements.
 	// For ChartTypeViolin, Values encodes mirrored extents as interleaved pairs: [A0, B0, A1, B1, ...].
 	Values []float64
 	// YAxisIndex is the y-axis to apply the series to: must be 0 or 1.
@@ -146,6 +148,11 @@ func (g GenericSeriesList) getSeriesLen(index int) int {
 			return l / 4
 		}
 		return len(g[index].Values) // invalid OHLC format, each value will get its own candle
+	case ChartTypeBox:
+		if l := len(g[index].Values); l%5 == 0 {
+			return l / 5
+		}
+		return len(g[index].Values) // invalid box format, each value will get its own degenerate box
 	case ChartTypeViolin, ChartTypeHorizontalViolin:
 		return len(g[index].Values) / 2
 	default:
@@ -1281,6 +1288,54 @@ func filterSeriesList[T any](sl seriesList, chartType string) T {
 			}
 		}
 		return any(result).(T)
+	case ChartTypeBox:
+		result := make(BoxSeriesList, 0, sl.len())
+		for i := 0; i < sl.len(); i++ {
+			s := sl.getSeries(i)
+			if chartTypeMatch(chartType, s.getType()) {
+				switch v := s.(type) {
+				case *BoxSeries:
+					result = append(result, *v)
+				case *GenericSeries:
+					// Convert GenericSeries to BoxSeries. Values in groups of five decode as
+					// [Min, Q1, Median, Q3, Max], otherwise each value becomes a degenerate box
+					var boxData []BoxData
+					if len(v.Values)%5 == 0 && len(v.Values) > 0 {
+						boxCount := len(v.Values) / 5
+						boxData = make([]BoxData, boxCount)
+						for j := 0; j < boxCount; j++ {
+							baseIdx := j * 5
+							boxData[j] = BoxData{
+								Min:    v.Values[baseIdx],
+								Q1:     v.Values[baseIdx+1],
+								Median: v.Values[baseIdx+2],
+								Q3:     v.Values[baseIdx+3],
+								Max:    v.Values[baseIdx+4],
+							}
+						}
+					} else {
+						// Fallback: create degenerate boxes from single values
+						boxData = make([]BoxData, len(v.Values))
+						for j, val := range v.Values {
+							boxData[j] = BoxData{Min: val, Q1: val, Median: val, Q3: val, Max: val}
+						}
+					}
+					// generic series carry one MarkLine / MarkPoint pair without a component selector,
+					// so all marks default to the median component, mirroring candlestick close routing
+					boxSeries := BoxSeries{
+						Data:            boxData,
+						YAxisIndex:      v.YAxisIndex,
+						Label:           v.Label,
+						Name:            v.Name,
+						MedianMarkLine:  v.MarkLine,
+						MedianMarkPoint: v.MarkPoint,
+						absThemeIndex:   Ptr(i),
+					}
+					result = append(result, boxSeries)
+				}
+			}
+		}
+		return any(result).(T)
 	case ChartTypeViolin, ChartTypeHorizontalViolin:
 		isHorizontal := chartType == ChartTypeHorizontalViolin
 		result := make(ViolinSeriesList, 0, sl.len())
@@ -2068,6 +2123,385 @@ func AggregateCandlestick(data CandlestickSeries, factor int) CandlestickSeries 
 	result := data
 	result.Data = aggregated
 	return result
+}
+
+// BoxData is the five-number summary for one category. Order matches ECharts boxplot.
+type BoxData struct {
+	// Min is the lowest value within the whiskers.
+	Min float64
+	// Q1 is the first quartile (25th percentile), the bottom of the box.
+	Q1 float64
+	// Median is the middle value, drawn as a line across the box.
+	Median float64
+	// Q3 is the third quartile (75th percentile), the top of the box.
+	Q3 float64
+	// Max is the highest value within the whiskers.
+	Max float64
+	// Outliers are optional values beyond the whisker ends, drawn as dots and included in
+	// the auto axis range. These are painter-API only and not carried through
+	// ToGenericSeriesList.
+	Outliers []float64
+}
+
+// validateBoxData ensures box data has valid extents in ascending order:
+// Max >= Q3 >= Median >= Q1 >= Min. Outliers do not affect validity.
+func validateBoxData(box BoxData) bool {
+	if !isValidExtent(box.Min) || !isValidExtent(box.Q1) || !isValidExtent(box.Median) ||
+		!isValidExtent(box.Q3) || !isValidExtent(box.Max) {
+		return false
+	}
+	return box.Max >= box.Q3 && box.Q3 >= box.Median && box.Median >= box.Q1 && box.Q1 >= box.Min
+}
+
+// BoxSeries references five-number summary data for box charts.
+type BoxSeries struct {
+	// Data provides the five-number summary for each category.
+	Data []BoxData
+	// YAxisIndex is the index for the axis, it must be 0 or 1.
+	YAxisIndex int
+	// Label provides the series labels. Labels render at the median value.
+	Label SeriesLabel
+	// Name specifies a name for the series.
+	Name string
+
+	// MinMarkPoint provides mark points for min values.
+	MinMarkPoint SeriesMarkPoint
+	// MinMarkLine provides mark lines for min values.
+	MinMarkLine SeriesMarkLine
+	// MinTrendLine provides trend lines for min values.
+	MinTrendLine []SeriesTrendLine
+	// Q1MarkPoint provides mark points for first quartile values.
+	Q1MarkPoint SeriesMarkPoint
+	// Q1MarkLine provides mark lines for first quartile values.
+	Q1MarkLine SeriesMarkLine
+	// Q1TrendLine provides trend lines for first quartile values.
+	Q1TrendLine []SeriesTrendLine
+	// MedianMarkPoint provides mark points for median values.
+	MedianMarkPoint SeriesMarkPoint
+	// MedianMarkLine provides mark lines for median values.
+	MedianMarkLine SeriesMarkLine
+	// MedianTrendLine provides trend lines for median values.
+	MedianTrendLine []SeriesTrendLine
+	// Q3MarkPoint provides mark points for third quartile values.
+	Q3MarkPoint SeriesMarkPoint
+	// Q3MarkLine provides mark lines for third quartile values.
+	Q3MarkLine SeriesMarkLine
+	// Q3TrendLine provides trend lines for third quartile values.
+	Q3TrendLine []SeriesTrendLine
+	// MaxMarkPoint provides mark points for max values.
+	MaxMarkPoint SeriesMarkPoint
+	// MaxMarkLine provides mark lines for max values.
+	MaxMarkLine SeriesMarkLine
+	// MaxTrendLine provides trend lines for max values.
+	MaxTrendLine []SeriesTrendLine
+
+	// ShowWicks hides wicks when false (body only). Overrides chart-level setting.
+	ShowWicks *bool
+
+	// absThemeIndex represents the series index when combined with other chart types.
+	absThemeIndex *int
+}
+
+func (b *BoxSeries) getYAxisIndex() int {
+	return b.YAxisIndex
+}
+
+// getValues returns whisker extents (Max, Min) plus valid outliers of valid boxes for axis
+// range calculation. Outliers are included so their dots render at true positions instead
+// of clamping to the plot edges.
+func (b *BoxSeries) getValues() []float64 {
+	result := make([]float64, 0, len(b.Data)*2)
+	for _, box := range b.Data {
+		if !validateBoxData(box) {
+			continue // invalid boxes contribute no range, outliers skipped
+		}
+		result = append(result, box.Max, box.Min)
+		for _, outlier := range box.Outliers {
+			if isValidExtent(outlier) {
+				result = append(result, outlier)
+			}
+		}
+	}
+	return result
+}
+
+func (b *BoxSeries) getType() string {
+	return ChartTypeBox
+}
+
+func (b *BoxSeries) Summary() PopulationSummary {
+	return summarizePopulationData(b.getValues())
+}
+
+// BoxSeriesList holds multiple BoxSeries values.
+type BoxSeriesList []BoxSeries
+
+func (b BoxSeriesList) names() []string {
+	return seriesNames(b)
+}
+
+func (b BoxSeriesList) len() int {
+	return len(b)
+}
+
+func (b BoxSeriesList) getSeries(index int) series {
+	return &b[index]
+}
+
+func (b BoxSeriesList) getSeriesName(index int) string {
+	return b[index].Name
+}
+
+func (b BoxSeriesList) getSeriesValues(index int) []float64 {
+	return b[index].getValues()
+}
+
+func (b BoxSeriesList) getSeriesLen(index int) int {
+	return len(b[index].Data)
+}
+
+func (b BoxSeriesList) getSeriesSymbol(_ int) SymbolShape {
+	return ""
+}
+
+func (b BoxSeriesList) labelFontSize() float64 {
+	var size float64
+	for _, s := range b {
+		size = visibleLabelFontSize(s.Label, size)
+	}
+	return size
+}
+
+func (b BoxSeriesList) markPointSize() int {
+	var size int
+	for _, s := range b {
+		size = max(size, s.MinMarkPoint.effectiveSymbolSize(), s.Q1MarkPoint.effectiveSymbolSize(),
+			s.MedianMarkPoint.effectiveSymbolSize(), s.Q3MarkPoint.effectiveSymbolSize(),
+			s.MaxMarkPoint.effectiveSymbolSize())
+	}
+	return size
+}
+
+func (b BoxSeriesList) setSeriesName(index int, name string) {
+	b[index].Name = name
+}
+
+func (b BoxSeriesList) sortByNameIndex(dict map[string]int) {
+	slices.SortFunc(b, func(a, b BoxSeries) int {
+		return cmp.Compare(dict[a.Name], dict[b.Name])
+	})
+}
+
+// SetSeriesLabels sets the label for all elements in the series.
+func (b BoxSeriesList) SetSeriesLabels(label SeriesLabel) {
+	for i := range b {
+		b[i].Label = label
+	}
+}
+
+// ToGenericSeriesList converts box series to generic series format.
+// Each box is encoded as 5 consecutive float64 values: [Min, Q1, Median, Q3, Max].
+// Invalid boxes are encoded with null values to maintain the 5-element structure.
+func (b BoxSeriesList) ToGenericSeriesList() GenericSeriesList {
+	result := make([]GenericSeries, len(b))
+	for i, s := range b {
+		values := make([]float64, 0, len(s.Data)*5)
+		for _, box := range s.Data {
+			if validateBoxData(box) {
+				values = append(values, box.Min, box.Q1, box.Median, box.Q3, box.Max)
+			} else { // For invalid boxes, use null values to maintain structure
+				null := GetNullValue()
+				values = append(values, null, null, null, null, null)
+			}
+		}
+		result[i] = GenericSeries{
+			Values:     values,
+			YAxisIndex: s.YAxisIndex,
+			Label:      s.Label,
+			Name:       s.Name,
+			Type:       ChartTypeBox,
+			// For generic representation, use median values as primary
+			MarkLine:  s.MedianMarkLine,
+			MarkPoint: s.MedianMarkPoint,
+		}
+	}
+	return result
+}
+
+// BoxSeriesOption configures optional elements when building box series.
+type BoxSeriesOption struct {
+	// Label styles the series labels.
+	Label SeriesLabel
+	// Names provide data names for each series.
+	Names []string
+	// MinMarkPoint marks min values.
+	MinMarkPoint SeriesMarkPoint
+	// MinMarkLine draws reference lines for min values.
+	MinMarkLine SeriesMarkLine
+	// MinTrendLine adds trend lines based on mins.
+	MinTrendLine []SeriesTrendLine
+	// Q1MarkPoint marks first quartile values.
+	Q1MarkPoint SeriesMarkPoint
+	// Q1MarkLine draws reference lines for first quartiles.
+	Q1MarkLine SeriesMarkLine
+	// Q1TrendLine adds trend lines based on first quartiles.
+	Q1TrendLine []SeriesTrendLine
+	// MedianMarkPoint marks median values.
+	MedianMarkPoint SeriesMarkPoint
+	// MedianMarkLine draws reference lines for medians.
+	MedianMarkLine SeriesMarkLine
+	// MedianTrendLine adds trend lines based on medians.
+	MedianTrendLine []SeriesTrendLine
+	// Q3MarkPoint marks third quartile values.
+	Q3MarkPoint SeriesMarkPoint
+	// Q3MarkLine draws reference lines for third quartiles.
+	Q3MarkLine SeriesMarkLine
+	// Q3TrendLine adds trend lines based on third quartiles.
+	Q3TrendLine []SeriesTrendLine
+	// MaxMarkPoint marks max values.
+	MaxMarkPoint SeriesMarkPoint
+	// MaxMarkLine draws reference lines for max values.
+	MaxMarkLine SeriesMarkLine
+	// MaxTrendLine adds trend lines based on maxes.
+	MaxTrendLine []SeriesTrendLine
+}
+
+// NewSeriesListBox builds a SeriesList for box charts from five-number summary data.
+func NewSeriesListBox(data [][]BoxData, opts ...BoxSeriesOption) BoxSeriesList {
+	var opt BoxSeriesOption
+	if len(opts) != 0 {
+		opt = opts[0]
+	}
+
+	seriesList := make([]BoxSeries, len(data))
+	for index, boxData := range data {
+		s := BoxSeries{
+			Data:            boxData,
+			Label:           opt.Label,
+			MinMarkPoint:    opt.MinMarkPoint,
+			MinMarkLine:     opt.MinMarkLine,
+			MinTrendLine:    opt.MinTrendLine,
+			Q1MarkPoint:     opt.Q1MarkPoint,
+			Q1MarkLine:      opt.Q1MarkLine,
+			Q1TrendLine:     opt.Q1TrendLine,
+			MedianMarkPoint: opt.MedianMarkPoint,
+			MedianMarkLine:  opt.MedianMarkLine,
+			MedianTrendLine: opt.MedianTrendLine,
+			Q3MarkPoint:     opt.Q3MarkPoint,
+			Q3MarkLine:      opt.Q3MarkLine,
+			Q3TrendLine:     opt.Q3TrendLine,
+			MaxMarkPoint:    opt.MaxMarkPoint,
+			MaxMarkLine:     opt.MaxMarkLine,
+			MaxTrendLine:    opt.MaxTrendLine,
+		}
+		if index < len(opt.Names) {
+			s.Name = opt.Names[index]
+		}
+		seriesList[index] = s
+	}
+	return seriesList
+}
+
+// ExtractMinValues extracts min values from box data.
+func (b *BoxSeries) ExtractMinValues() []float64 {
+	result := make([]float64, len(b.Data))
+	for i, box := range b.Data {
+		if validateBoxData(box) {
+			result[i] = box.Min
+		} else {
+			result[i] = GetNullValue()
+		}
+	}
+	return result
+}
+
+// ExtractQ1Values extracts first quartile values from box data.
+func (b *BoxSeries) ExtractQ1Values() []float64 {
+	result := make([]float64, len(b.Data))
+	for i, box := range b.Data {
+		if validateBoxData(box) {
+			result[i] = box.Q1
+		} else {
+			result[i] = GetNullValue()
+		}
+	}
+	return result
+}
+
+// ExtractMedianValues extracts median values from box data.
+func (b *BoxSeries) ExtractMedianValues() []float64 {
+	result := make([]float64, len(b.Data))
+	for i, box := range b.Data {
+		if validateBoxData(box) {
+			result[i] = box.Median
+		} else {
+			result[i] = GetNullValue()
+		}
+	}
+	return result
+}
+
+// ExtractQ3Values extracts third quartile values from box data.
+func (b *BoxSeries) ExtractQ3Values() []float64 {
+	result := make([]float64, len(b.Data))
+	for i, box := range b.Data {
+		if validateBoxData(box) {
+			result[i] = box.Q3
+		} else {
+			result[i] = GetNullValue()
+		}
+	}
+	return result
+}
+
+// ExtractMaxValues extracts max values from box data.
+func (b *BoxSeries) ExtractMaxValues() []float64 {
+	result := make([]float64, len(b.Data))
+	for i, box := range b.Data {
+		if validateBoxData(box) {
+			result[i] = box.Max
+		} else {
+			result[i] = GetNullValue()
+		}
+	}
+	return result
+}
+
+// NewBoxDataFromSamples computes the five-number summary of raw observations using
+// linear-interpolated quantiles. Values beyond 1.5*IQR fences are excluded from the
+// whisker extent and returned as Outliers. Empty or fully invalid input yields a null box.
+func NewBoxDataFromSamples(samples []float64) BoxData {
+	sorted := make([]float64, 0, len(samples))
+	for _, s := range samples {
+		if isValidExtent(s) {
+			sorted = append(sorted, s)
+		}
+	}
+	if len(sorted) == 0 {
+		null := GetNullValue()
+		return BoxData{Min: null, Q1: null, Median: null, Q3: null, Max: null}
+	}
+	slices.Sort(sorted)
+
+	q1 := quantile(sorted, 0.25)
+	median := quantile(sorted, 0.5)
+	q3 := quantile(sorted, 0.75)
+	iqr := q3 - q1
+	lowerFence := q1 - 1.5*iqr
+	upperFence := q3 + 1.5*iqr
+
+	inliers, outliers := bulk.SliceSplit(func(v float64) bool {
+		return v >= lowerFence && v <= upperFence
+	}, sorted)
+	// fences always bound at least one quartile, so inliers cannot be empty here
+	return BoxData{
+		Min:      inliers[0],
+		Q1:       q1,
+		Median:   median,
+		Q3:       q3,
+		Max:      inliers[len(inliers)-1],
+		Outliers: outliers,
+	}
 }
 
 // ViolinSeries references a population of data for violin charts.

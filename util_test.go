@@ -239,6 +239,66 @@ func TestFlagIs(t *testing.T) {
 	})
 }
 
+func TestQuantile(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name   string
+		sorted []float64
+		p      float64
+		want   float64
+	}{
+		{
+			name:   "single element",
+			sorted: []float64{5},
+			p:      0.7,
+			want:   5,
+		},
+		{
+			name:   "two elements middle",
+			sorted: []float64{10, 20},
+			p:      0.5,
+			want:   15,
+		},
+		{
+			name:   "minimum",
+			sorted: []float64{1, 2, 3, 4},
+			p:      0,
+			want:   1,
+		},
+		{
+			name:   "maximum",
+			sorted: []float64{1, 2, 3, 4},
+			p:      1,
+			want:   4,
+		},
+		{
+			name:   "exact index",
+			sorted: []float64{1, 2, 3, 4, 5},
+			p:      0.25,
+			want:   2,
+		},
+		{
+			name:   "interpolated",
+			sorted: []float64{1, 2, 3, 4},
+			p:      0.5,
+			want:   2.5,
+		},
+		{
+			name:   "negative values",
+			sorted: []float64{-4, -2, 0, 10},
+			p:      0.25,
+			want:   -2.5,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.InDelta(t, tt.want, quantile(tt.sorted, tt.p), 1e-9)
+		})
+	}
+}
+
 func TestAutoDivideSpans(t *testing.T) {
 	t.Parallel()
 
