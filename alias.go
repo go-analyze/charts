@@ -179,6 +179,7 @@ const (
 	ChartTypeHorizontalBar    = "horizontalBar"
 	ChartTypeHeatMap          = "heatMap"
 	ChartTypeCandlestick      = "candlestick"
+	ChartTypeBox              = "box"
 	ChartTypeViolin           = "violin"
 	ChartTypeHorizontalViolin = "horizontalViolin"
 )
