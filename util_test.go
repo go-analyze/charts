@@ -56,6 +56,7 @@ func TestFormatValueHumanize(t *testing.T) {
 	t.Parallel()
 
 	assert.Equal(t, "1,234,567,890", FormatValueHumanize(1234567890, 2, false))
+	assert.Equal(t, "2,000", FormatValueHumanize(2000, 2, false)) // fraction omitted when not ensured
 	assert.Equal(t, "1", FormatValueHumanize(1.2, 0, false))
 	assert.Equal(t, "1.2", FormatValueHumanize(1.2, 2, false))
 	assert.Equal(t, "1.21", FormatValueHumanize(1.21, 2, false))
@@ -65,8 +66,25 @@ func TestFormatValueHumanize(t *testing.T) {
 	assert.Equal(t, "1,200.12", FormatValueHumanize(1200.121, 2, false))
 	assert.Equal(t, "1,200.13", FormatValueHumanize(1200.126, 2, false))
 
+	// negative values and zero
+	assert.Equal(t, "-1,234,567.89", FormatValueHumanize(-1234567.891, 2, false))
+	assert.Equal(t, "0", FormatValueHumanize(-0.001, 2, false))
+	assert.Equal(t, "0", FormatValueHumanize(0, 2, false))
+
 	assert.Equal(t, "1.00", FormatValueHumanize(1, 2, true))
 	assert.Equal(t, "1.20", FormatValueHumanize(1.2, 2, true))
+	assert.Equal(t, "1,234.50", FormatValueHumanize(1234.5, 2, true))
+	assert.Equal(t, "0.00", FormatValueHumanize(0, 2, true))
+
+	// high precision must not expose binary noise
+	assert.Equal(t, "123,456,789.01200000", FormatValueHumanize(123456789.012, 8, true))
+	assert.Equal(t, "1,234,567.891", FormatValueHumanize(1234567.891, 10, false))
+	assert.Equal(t, "0.10000000000000000000", FormatValueHumanize(0.1, 20, true))
+
+	// non-finite values
+	assert.Equal(t, "NaN", FormatValueHumanize(math.NaN(), 2, true))
+	assert.Equal(t, "+Inf", FormatValueHumanize(math.Inf(1), 2, true))
+	assert.Equal(t, "-Inf", FormatValueHumanize(math.Inf(-1), 2, true))
 }
 
 func BenchmarkFormatValueHumanizeAppend(b *testing.B) {

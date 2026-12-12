@@ -5,8 +5,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dustin/go-humanize"
-
 	"github.com/go-analyze/charts/chartdraw"
 )
 
@@ -165,18 +163,67 @@ func FormatValueHumanize(value float64, decimals int, ensureTrailingZeros bool) 
 	}
 	multiplier := math.Pow(10, float64(decimals))
 	roundedValue := math.Round(value*multiplier) / multiplier
-
-	result := humanize.CommafWithDigits(roundedValue, decimals)
-
-	if ensureTrailingZeros && decimals > 0 {
-		if decimalIndex := strings.IndexAny(result, "."); decimalIndex == -1 {
-			return result + "." + strings.Repeat("0", decimals)
-		} else if existingDecimals := len(result) - decimalIndex - 1; existingDecimals < decimals {
-			return result + strings.Repeat("0", decimals-existingDecimals)
+	if roundedValue == 0 {
+		// normalize negative zero so it never renders as "-0"
+		if ensureTrailingZeros && decimals > 0 {
+			return "0." + strings.Repeat("0", decimals)
 		}
+		return "0"
+	}
+	if math.IsNaN(roundedValue) || math.IsInf(roundedValue, 0) {
+		return strconv.FormatFloat(roundedValue, 'f', -1, 64)
 	}
 
-	return result
+	// shortest form avoids exposing binary noise at high precision
+	s := strconv.FormatFloat(roundedValue, 'f', -1, 64)
+	intPart, frac := s, ""
+	if dot := strings.IndexByte(s, '.'); dot >= 0 {
+		intPart, frac = s[:dot], s[dot+1:]
+	}
+	fracLen := len(frac)
+	if fracLen > decimals {
+		frac = frac[:decimals]
+	}
+	if len(intPart) <= 3 && fracLen <= decimals && (!ensureTrailingZeros || fracLen == decimals) {
+		return s
+	}
+	sign := ""
+	if intPart[0] == '-' {
+		sign, intPart = "-", intPart[1:]
+	}
+
+	var b strings.Builder
+	b.Grow(len(s) + len(intPart)/3 + 1 + decimals)
+	b.WriteString(sign)
+	first := len(intPart) % 3
+	if first == 0 {
+		first = 3
+	}
+	b.WriteString(intPart[:first])
+	for i := first; i < len(intPart); i += 3 {
+		b.WriteByte(',')
+		b.WriteString(intPart[i : i+3])
+	}
+	if decimals > 0 && (frac != "" || ensureTrailingZeros) {
+		b.WriteByte('.')
+		b.WriteString(frac)
+		if ensureTrailingZeros {
+			for range decimals - len(frac) {
+				b.WriteByte('0')
+			}
+		}
+	}
+	return b.String()
+}
+
+// formatFloatCompact formats a float with at most digits decimal places,
+// stripping trailing zeros.
+func formatFloatCompact(num float64, digits int) string {
+	s := strconv.FormatFloat(num, 'f', 6, 64)
+	if i := strings.IndexByte(s, '.'); i >= 0 && digits < len(s)-i-1 {
+		s = s[:i+1+max(digits, 0)]
+	}
+	return strings.TrimSuffix(strings.TrimRight(s, "0"), ".")
 }
 
 func getPolygonPointAngles(sides int) []float64 {

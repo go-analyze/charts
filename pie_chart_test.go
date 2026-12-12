@@ -7,7 +7,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dustin/go-humanize"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -96,8 +95,8 @@ func TestPieChart(t *testing.T) {
 							Show: Ptr(true),
 							LabelFormatter: func(index int, name string, val float64) (string, *LabelStyle) {
 								return fmt.Sprintf("%s (%s ≅ %s%%)", name,
-									humanize.FtoaWithDigits(val, 2),
-									humanize.FtoaWithDigits(val/total*100, 2)), nil
+									formatFloatCompact(val, 2),
+									formatFloatCompact(val/total*100, 2)), nil
 							},
 						},
 					}),
@@ -158,8 +157,8 @@ func TestPieChart(t *testing.T) {
 							Show: Ptr(true),
 							LabelFormatter: func(index int, name string, val float64) (string, *LabelStyle) {
 								return fmt.Sprintf("%s (%s ≅ %s%%)", name,
-									humanize.FtoaWithDigits(val, 2),
-									humanize.FtoaWithDigits(val/total*100, 2)), nil
+									formatFloatCompact(val, 2),
+									formatFloatCompact(val/total*100, 2)), nil
 							},
 						},
 					}),
@@ -244,8 +243,8 @@ func TestPieChart(t *testing.T) {
 							Show: Ptr(true),
 							LabelFormatter: func(index int, name string, val float64) (string, *LabelStyle) {
 								return fmt.Sprintf("%s (%s ≅ %s%%)", name,
-									humanize.FtoaWithDigits(val, 2),
-									humanize.FtoaWithDigits(val/total*100, 2)), nil
+									formatFloatCompact(val, 2),
+									formatFloatCompact(val/total*100, 2)), nil
 							},
 						},
 					}),
@@ -280,7 +279,7 @@ func TestPieChart(t *testing.T) {
 						Label: SeriesLabel{
 							Show: Ptr(true),
 							ValueFormatter: func(f float64) string {
-								return "ValueFormatter: " + humanize.FtoaWithDigits(f, 0)
+								return "ValueFormatter: " + formatFloatCompact(f, 0)
 							},
 						},
 					}),
@@ -299,10 +298,10 @@ func TestPieChart(t *testing.T) {
 						Label: SeriesLabel{
 							Show: Ptr(true),
 							ValueFormatter: func(f float64) string {
-								return "ValueFormatter: " + humanize.FtoaWithDigits(f, 0)
+								return "ValueFormatter: " + formatFloatCompact(f, 0)
 							},
 							LabelFormatter: func(index int, name string, val float64) (string, *LabelStyle) {
-								return "LabelFormatter: " + name + "=" + humanize.FtoaWithDigits(val, 0), nil
+								return "LabelFormatter: " + name + "=" + formatFloatCompact(val, 0), nil
 							},
 						},
 					}),

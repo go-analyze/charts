@@ -4,12 +4,10 @@ import (
 	"errors"
 	"math"
 	"slices"
-
-	"github.com/dustin/go-humanize"
 )
 
 var radarDefaultValueFormatter = func(v float64) string {
-	return humanize.FtoaWithDigits(v, 2)
+	return formatFloatCompact(v, 2)
 }
 
 type radarChart struct {

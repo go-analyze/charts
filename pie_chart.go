@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/dustin/go-humanize"
-
 	"github.com/go-analyze/charts/chartdraw"
 )
 
@@ -97,7 +95,7 @@ func newSector(radius float64, index int, value, currentValue, totalValue float6
 		} else if seriesLabel.ValueFormatter != nil {
 			s.label = seriesLabel.ValueFormatter(s.value)
 		} else { // default label
-			s.label = label + ": " + humanize.FtoaWithDigits(percent*100, 2) + "%"
+			s.label = label + ": " + formatFloatCompact(percent*100, 2) + "%"
 		}
 	}
 	return s

@@ -2,8 +2,6 @@ package charts
 
 import (
 	"fmt"
-
-	"github.com/dustin/go-humanize"
 )
 
 type funnelChart struct {
@@ -96,7 +94,7 @@ func (f *funnelChart) renderChart(result *defaultRenderResult) (Box, error) {
 			} else if item.Label.ValueFormatter != nil {
 				textList[index] = item.Label.ValueFormatter(item.Value)
 			} else { // default label
-				textList[index] = seriesNames[index] + "(" + humanize.FtoaWithDigits(percent*100, 2) + "%)"
+				textList[index] = seriesNames[index] + "(" + formatFloatCompact(percent*100, 2) + "%)"
 			}
 		}
 	}

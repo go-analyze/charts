@@ -5,7 +5,6 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/dustin/go-humanize"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -310,11 +309,11 @@ func TestFunnelChartNullValue(t *testing.T) {
 		for i := range opt.SeriesList {
 			opt.SeriesList[i].Label.ValueFormatter = func(v float64) string {
 				received = append(received, v)
-				return humanize.FtoaWithDigits(v, 2)
+				return formatFloatCompact(v, 2)
 			}
 			opt.SeriesList[i].Label.LabelFormatter = func(_ int, name string, v float64) (string, *LabelStyle) {
 				received = append(received, v)
-				return name + humanize.FtoaWithDigits(v, 2), nil
+				return name + formatFloatCompact(v, 2), nil
 			}
 		}
 		p := NewPainter(PainterOptions{OutputFormat: ChartOutputSVG, Width: 600, Height: 400})
