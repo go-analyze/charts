@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 600"><path d="M 0 0
+L 800 0
+L 800 600
+L 0 600
+L 0 0" style="stroke:none;fill:white"/><text x="10" y="26" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Box Chart</text><path d="M 300 19
+L 330 19" style="stroke-width:3;stroke:rgb(255,100,100);fill:none"/><circle cx="315" cy="19" r="5" style="stroke-width:3;stroke:rgb(255,100,100);fill:rgb(255,100,100)"/><text x="332" y="25" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Group A</text><path d="M 411 19
+L 441 19" style="stroke-width:3;stroke:rgb(255,210,100);fill:none"/><circle cx="426" cy="19" r="5" style="stroke-width:3;stroke:rgb(255,210,100);fill:rgb(255,210,100)"/><text x="443" y="25" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Group B</text><text x="9" y="52" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">117</text><text x="9" y="109" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">104</text><text x="18" y="166" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">91</text><text x="18" y="224" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">78</text><text x="18" y="281" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">65</text><text x="18" y="339" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">52</text><text x="18" y="396" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">39</text><text x="18" y="454" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">26</text><text x="18" y="511" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">13</text><text x="27" y="569" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">0</text><path d="M 43 46
+L 790 46" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 103
+L 790 103" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 161
+L 790 161" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 219
+L 790 219" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 276
+L 790 276" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 334
+L 790 334" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 392
+L 790 392" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 449
+L 790 449" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 43 507
+L 790 507" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 47 565
+L 790 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 47 570
+L 47 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 195 570
+L 195 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 344 570
+L 344 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 492 570
+L 492 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 641 570
+L 641 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 790 570
+L 790 565" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><text x="108" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Jan</text><text x="256" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Feb</text><text x="404" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Mar</text><text x="553" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Apr</text><text x="700" y="588" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">May</text><path d="M 88 166
+L 88 255" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 88 388
+L 88 477" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 74 166
+L 102 166" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 74 477
+L 102 477" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 59 255
+L 117 255
+L 117 388
+L 59 388
+L 59 255" style="stroke:none;fill:rgb(255,100,100)"/><path d="M 59 322
+L 117 322" style="stroke-width:1;stroke:white;fill:none"/><path d="M 237 211
+L 237 299" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 237 432
+L 237 521" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 223 211
+L 251 211" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 223 521
+L 251 521" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 208 299
+L 266 299
+L 266 432
+L 208 432
+L 208 299" style="stroke:none;fill:rgb(255,100,100)"/><path d="M 208 366
+L 266 366" style="stroke-width:1;stroke:white;fill:none"/><path d="M 385 188
+L 385 277" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 385 410
+L 385 455" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 371 188
+L 399 188" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 371 455
+L 399 455" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 356 277
+L 414 277
+L 414 410
+L 356 410
+L 356 277" style="stroke:none;fill:rgb(255,100,100)"/><path d="M 356 344
+L 414 344" style="stroke-width:1;stroke:white;fill:none"/><circle cx="385" cy="543" r="2" style="stroke-width:1;stroke:rgb(255,100,100);fill:rgb(255,100,100)"/><circle cx="385" cy="122" r="2" style="stroke-width:1;stroke:rgb(255,100,100);fill:rgb(255,100,100)"/><path d="M 534 144
+L 534 233" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 534 366
+L 534 499" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 520 144
+L 548 144" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 520 499
+L 548 499" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 505 233
+L 563 233
+L 563 366
+L 505 366
+L 505 233" style="stroke:none;fill:rgb(255,100,100)"/><path d="M 505 299
+L 563 299" style="stroke-width:1;stroke:white;fill:none"/><path d="M 683 175
+L 683 246" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 683 388
+L 683 432" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 669 175
+L 697 175" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 669 432
+L 697 432" style="stroke-width:1;stroke:rgb(255,100,100);fill:none"/><path d="M 654 246
+L 712 246
+L 712 388
+L 654 388
+L 654 246" style="stroke:none;fill:rgb(255,100,100)"/><path d="M 654 353
+L 712 353" style="stroke-width:1;stroke:white;fill:none"/><path d="M 152 78
+L 152 166" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 152 299
+L 152 388" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 138 78
+L 166 78" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 138 388
+L 166 388" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 123 166
+L 181 166
+L 181 299
+L 123 299
+L 123 166" style="stroke:none;fill:rgb(255,210,100)"/><path d="M 123 233
+L 181 233" style="stroke-width:1;stroke:white;fill:none"/><path d="M 301 122
+L 301 211" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 301 344
+L 301 432" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 287 122
+L 315 122" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 287 432
+L 315 432" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 272 211
+L 330 211
+L 330 344
+L 272 344
+L 272 211" style="stroke:none;fill:rgb(255,210,100)"/><path d="M 272 277
+L 330 277" style="stroke-width:1;stroke:white;fill:none"/><path d="M 449 100
+L 449 188" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 449 322
+L 449 366" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 435 100
+L 463 100" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 435 366
+L 463 366" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 420 188
+L 478 188
+L 478 322
+L 420 322
+L 420 188" style="stroke:none;fill:rgb(255,210,100)"/><path d="M 420 255
+L 478 255" style="stroke-width:1;stroke:white;fill:none"/><circle cx="449" cy="543" r="2" style="stroke-width:1;stroke:rgb(255,210,100);fill:rgb(255,210,100)"/><circle cx="449" cy="122" r="2" style="stroke-width:1;stroke:rgb(255,210,100);fill:rgb(255,210,100)"/><path d="M 598 55
+L 598 144" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 598 277
+L 598 410" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 584 55
+L 612 55" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 584 410
+L 612 410" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 569 144
+L 627 144
+L 627 277
+L 569 277
+L 569 144" style="stroke:none;fill:rgb(255,210,100)"/><path d="M 569 211
+L 627 211" style="stroke-width:1;stroke:white;fill:none"/><path d="M 747 86
+L 747 157" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 747 299
+L 747 344" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 733 86
+L 761 86" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 733 344
+L 761 344" style="stroke-width:1;stroke:rgb(255,210,100);fill:none"/><path d="M 718 157
+L 776 157
+L 776 299
+L 718 299
+L 718 157" style="stroke:none;fill:rgb(255,210,100)"/><path d="M 718 264
+L 776 264" style="stroke-width:1;stroke:white;fill:none"/></svg>

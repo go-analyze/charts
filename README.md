@@ -7,7 +7,7 @@ Our library focuses on generating beautiful charts and graphs within Go. Graphs 
 
 ## Functionality
 
-Currently supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `heat map`, `candlestick`, `funnel`, `violin` and `table`.
+Currently supported chart types: `line`, `scatter`, `bar`, `horizontal bar`, `pie`, `doughnut`, `radar`, `heat map`, `candlestick`, `box`, `funnel`, `violin` and `table`.
 
 New users should check out the [Features Overview](https://github.com/go-analyze/charts/wiki/Feature-Overview) on our Wiki to see commonly used features for each chart type, as well as linking to specific examples for the feature.
 
@@ -300,6 +300,39 @@ Top Candlestick Chart Examples:
 * [candlestick_chart-1-basic](./examples/1-Painter/candlestick_chart-1-basic) - Basic OHLC data visualization with a candlestick chart.
 * [candlestick_chart-4-patterns](./examples/1-Painter/candlestick_chart-4-patterns) - Automatic pattern detection.
 * [candlestick_chart-5-aggregation](./examples/1-Painter/candlestick_chart-5-aggregation) - Time-based aggregation of candlestick data.
+
+### Box Chart
+
+```go
+import (
+	"github.com/go-analyze/charts"
+)
+
+func main() {
+	boxData := []charts.BoxData{
+		{Min: 20, Q1: 40, Median: 55, Q3: 70, Max: 90},
+		// ... one five-number summary per category
+	}
+
+	opt := charts.NewBoxOptionWithData(boxData)
+	opt.Title.Text = "Box Chart"
+	opt.XAxis.Labels = []string{
+		"Group A", "Group B", // ... matching data points
+	}
+
+	p := charts.NewPainter(charts.PainterOptions{
+		Width:  600,
+		Height: 400,
+	})
+	err := p.BoxChart(opt)
+	// ... err check
+	buf, err := p.Bytes()
+	// ...
+```
+
+Top Box Chart Examples:
+* [box_chart-1-basic](./examples/1-Painter/box_chart-1-basic) - Basic box chart from five-number summaries.
+* [box_chart-2-from_samples](./examples/1-Painter/box_chart-2-from_samples) - Compute boxes from raw samples with `NewBoxDataFromSamples`.
 
 ### Funnel Chart
 
