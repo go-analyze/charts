@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400"><path d="M 0 0
+L 600 0
+L 600 400
+L 0 400
+L 0 0" style="stroke:none;fill:white"/><text x="20" y="36" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Boxplot</text><path d="M 270 29
+L 300 29" style="stroke-width:3;stroke:rgb(84,112,198);fill:none"/><circle cx="285" cy="29" r="5" style="stroke-width:3;stroke:rgb(84,112,198);fill:rgb(84,112,198)"/><text x="302" y="35" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Dist</text><text x="19" y="62" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">110</text><text x="19" y="89" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">100</text><text x="28" y="116" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">90</text><text x="28" y="143" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">80</text><text x="28" y="170" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">70</text><text x="28" y="197" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">60</text><text x="28" y="224" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">50</text><text x="28" y="251" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">40</text><text x="28" y="278" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">30</text><text x="28" y="305" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">20</text><text x="28" y="332" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">10</text><text x="37" y="359" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">0</text><path d="M 53 56
+L 580 56" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 83
+L 580 83" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 110
+L 580 110" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 137
+L 580 137" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 164
+L 580 164" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 191
+L 580 191" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 219
+L 580 219" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 246
+L 580 246" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 273
+L 580 273" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 300
+L 580 300" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 327
+L 580 327" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 355
+L 580 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 57 360
+L 57 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 187 360
+L 187 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 318 360
+L 318 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 449 360
+L 449 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 580 360
+L 580 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><text x="117" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">A</text><text x="247" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">B</text><text x="378" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">C</text><text x="509" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">D</text><path d="M 122 111
+L 122 165" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 122 247
+L 122 301" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 96 111
+L 148 111" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 96 301
+L 148 301" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 70 165
+L 174 165
+L 174 247
+L 70 247
+L 70 165" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 70 206
+L 174 206" style="stroke-width:1;stroke:white;fill:none"/><path d="M 252 138
+L 252 192" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 252 274
+L 252 328" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 226 138
+L 278 138" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 226 328
+L 278 328" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 200 192
+L 304 192
+L 304 274
+L 200 274
+L 200 192" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 200 233
+L 304 233" style="stroke-width:1;stroke:white;fill:none"/><path d="M 514 97
+L 514 152" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 514 233
+L 514 315" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 488 97
+L 540 97" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 488 315
+L 540 315" style="stroke-width:1;stroke:rgb(84,112,198);fill:none"/><path d="M 462 152
+L 566 152
+L 566 233
+L 462 233
+L 462 152" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 462 192
+L 566 192" style="stroke-width:1;stroke:white;fill:none"/><path d="M 510.38 184.52
+A 14 14 0 1 1 517.62 184.52
+L 514 171
+Z" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 500 171
+Q514,206 528,171
+Z" style="stroke:none;fill:rgb(84,112,198)"/><text x="506" y="176" style="stroke:none;fill:rgb(238,238,238);font-size:13.3px;font-family:'Roboto Medium',sans-serif">60</text></svg>

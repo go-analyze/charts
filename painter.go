@@ -1166,6 +1166,12 @@ func (p *Painter) CandlestickChart(opt CandlestickChartOption) error {
 	return err
 }
 
+// BoxChart renders a box (box-and-whisker) chart with the provided configuration to the painter.
+func (p *Painter) BoxChart(opt BoxChartOption) error {
+	_, err := newBoxChart(p, opt).Render()
+	return err
+}
+
 // ViolinChart renders a violin chart with the provided configuration to the painter.
 func (p *Painter) ViolinChart(opt ViolinChartOption) error {
 	_, err := newViolinChart(p, opt).Render()

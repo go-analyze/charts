@@ -658,6 +658,29 @@ func (esList EChartsSeriesList) ToSeriesList() (GenericSeriesList, error) {
 				MarkPoint:  item.MarkPoint.ToSeriesMarkPoint(),
 				MarkLine:   item.MarkLine.ToSeriesMarkLine(),
 			})
+		case ChartTypeBox, "boxplot": // ECharts uses name boxplot
+			// flatten full tuples, ECharts [min, Q1, median, Q3, max] matches the
+			// library's internal field order directly with no reorder needed
+			var values []float64
+			for _, dataItem := range item.Data {
+				v := dataItem.Value.values
+				if len(v) >= 5 {
+					values = append(values, v[0], v[1], v[2], v[3], v[4])
+				} else {
+					// single value or null: degenerate box with all five extents equal
+					first := dataItem.Value.First()
+					values = append(values, first, first, first, first, first)
+				}
+			}
+			seriesList = append(seriesList, GenericSeries{
+				Type:       ChartTypeBox,
+				Values:     values,
+				YAxisIndex: item.YAxisIndex,
+				Label:      item.Label.makeLabel(item.Name, nil),
+				Name:       item.Name,
+				MarkPoint:  item.MarkPoint.ToSeriesMarkPoint(),
+				MarkLine:   item.MarkLine.ToSeriesMarkLine(),
+			})
 		case ChartTypeViolin:
 			// flatten extent pairs; downstream decodes pairwise [A0,B0,A1,B1,...]
 			var values []float64
