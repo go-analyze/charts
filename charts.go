@@ -354,7 +354,23 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 	}
 	xAxisHeight := xAxisBox.Height()
 
-	rangeHeight := p.Height() - xAxisHeight
+	// Keep the y-axes and the series in the same plot area on either side of the x-axis.
+	plotPadding := Box{Bottom: xAxisHeight, IsSet: true}
+	if xAxisOpts.position == PositionTop {
+		// Keep an overlay legend clear of the top axis when both fit.
+		// Measure the axis band in the original legend frame, after title spacing.
+		axisTop := p.box.Top - legendFrameTop
+		axisBand := Box{Top: axisTop, Bottom: axisTop + xAxisHeight, Right: p.Width()}
+		if xAxisHeight > 0 && !legendAtBottom && axisBand.Overlaps(legendResult) {
+			gap := legendResult.Bottom + legendTitlePadding - axisTop
+			if gap+xAxisHeight < p.Height() {
+				p = p.Child(PainterPaddingOption(Box{Top: gap, IsSet: true}))
+			}
+		}
+		plotPadding.Top, plotPadding.Bottom = xAxisHeight, 0
+	}
+	plot := p.Child(PainterPaddingOption(plotPadding))
+	rangeHeight := plot.Height()
 	var rangeWidthLeft, rangeWidthRight int
 
 	// prepare y-axis options, range data, and render
@@ -376,11 +392,10 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 		if axisOpt.position == "" {
 			axisOpt.position = PositionLeft
 		}
-		yAxisBox, err := newAxisPainter(p.Child(PainterPaddingOption(Box{
-			Left:   rangeWidthLeft,
-			Right:  rangeWidthRight,
-			Bottom: xAxisHeight,
-			IsSet:  true,
+		yAxisBox, err := newAxisPainter(plot.Child(PainterPaddingOption(Box{
+			Left:  rangeWidthLeft,
+			Right: rangeWidthRight,
+			IsSet: true,
 		})), axisOpt).Render()
 		if err != nil {
 			return nil, err
@@ -444,7 +459,7 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 		// would collide with it, reserve top headroom to push the chart below the legend.
 		// single value axis only; dual axes share a label count, so re-resolving one shifts the other.
 		if legendTopOverlay && len(valuePreps) == 1 {
-			legendBottomRel := legendResult.Bottom - (p.box.Top - legendFrameTop)
+			legendBottomRel := legendResult.Bottom - (plot.box.Top - legendFrameTop)
 			leftOffset := p.box.Left - legendFrameLeft
 			n := getSeriesMaxDataCount(opt.seriesList)
 			if lo, hi, ok := legendIndexSpan(legendResult.Left-leftOffset, legendResult.Right-leftOffset, p.Width(), n); ok {
@@ -478,11 +493,10 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 					axisOpt.position = PositionRight
 				}
 			}
-			yAxisBox, err := newAxisPainter(p.Child(PainterPaddingOption(Box{
-				Left:   rangeWidthLeft,
-				Right:  rangeWidthRight,
-				Bottom: xAxisHeight,
-				IsSet:  true,
+			yAxisBox, err := newAxisPainter(plot.Child(PainterPaddingOption(Box{
+				Left:  rangeWidthLeft,
+				Right: rangeWidthRight,
+				IsSet: true,
 			})), axisOpt).Render()
 			if err != nil {
 				return nil, err
@@ -509,7 +523,11 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 		}
 	} else {
 		xAxisOpts.aRange.size -= rangeWidthLeft + rangeWidthRight // adjust size to match new painter dimensions
-		xAxisPadding.Top = p.Height() - xAxisHeight
+		if xAxisOpts.position == PositionTop {
+			xAxisPadding.Bottom = rangeHeight
+		} else {
+			xAxisPadding.Top = rangeHeight
+		}
 		xAxisOpts.painterPrePositioned = true // we must provide the exact painter position which will meet with the y-axis exactly
 	}
 
@@ -523,11 +541,10 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 	} else {
 		result.categoryAxisRange = xAxisOpts.aRange
 	}
-	result.seriesPainter = p.Child(PainterPaddingOption(Box{
-		Left:   rangeWidthLeft,
-		Right:  rangeWidthRight,
-		Bottom: xAxisHeight,
-		IsSet:  true,
+	result.seriesPainter = plot.Child(PainterPaddingOption(Box{
+		Left:  rangeWidthLeft,
+		Right: rangeWidthRight,
+		IsSet: true,
 	}))
 	return &result, nil
 }
