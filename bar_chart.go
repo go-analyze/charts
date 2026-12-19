@@ -88,9 +88,8 @@ func normalizeBarAxisPositions(horizontal bool, catAxis *CategoryAxisOption, val
 			}
 		}
 	} else {
-		// category axis on X: only bottom supported
-		// TODO - top-positioned category axis rendering for vertical bars is not yet supported
-		if p := catAxis.Position; p != "" && p != PositionBottom {
+		// category axis on X: bottom and top supported
+		if p := catAxis.Position; p != "" && p != PositionBottom && p != PositionTop {
 			catAxis.Position = PositionBottom
 		}
 		// value axis on Y: left/right supported
