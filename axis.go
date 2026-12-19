@@ -93,7 +93,6 @@ type ValueAxisOption struct {
 	// Labels provides labels for each value on the axis.
 	Labels []string
 	// Position controls the physical axis placement. All four position constants are accepted.
-	// TODO - top-positioned value axis rendering is not yet supported.
 	Position string
 	// LabelFontStyle specifies the font configuration for each label.
 	LabelFontStyle FontStyle

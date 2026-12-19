@@ -357,6 +357,16 @@ func defaultRender(p *Painter, opt defaultRenderOption) (*defaultRenderResult, e
 	// Keep the y-axes and the series in the same plot area on either side of the x-axis.
 	plotPadding := Box{Bottom: xAxisHeight, IsSet: true}
 	if xAxisOpts.position == PositionTop {
+		// Keep an overlay legend clear of the top axis when both fit.
+		// Measure the axis band in the original legend frame, after title spacing.
+		axisTop := p.box.Top - legendFrameTop
+		axisBand := Box{Top: axisTop, Bottom: axisTop + xAxisHeight, Right: p.Width()}
+		if xAxisHeight > 0 && !legendAtBottom && axisBand.Overlaps(legendResult) {
+			gap := legendResult.Bottom + legendTitlePadding - axisTop
+			if gap+xAxisHeight < p.Height() {
+				p = p.Child(PainterPaddingOption(Box{Top: gap, IsSet: true}))
+			}
+		}
 		plotPadding.Top, plotPadding.Bottom = xAxisHeight, 0
 	}
 	plot := p.Child(PainterPaddingOption(plotPadding))

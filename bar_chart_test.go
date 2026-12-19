@@ -529,6 +529,19 @@ func TestBarChart(t *testing.T) {
 			},
 			pngCRC: 0x8b32f238,
 		},
+		{
+			name: "top_axis_title_vertical_legend",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{15, 32, 21}, {20, 17, 36}})
+				opt.Title.Text = "Monthly sales"
+				opt.ValueAxis[0].Min = Ptr(0.0)
+				opt.Title.Offset.Left = PositionLeft
+				opt.CategoryAxis = CategoryAxisOption{Position: PositionTop, Labels: []string{"January", "February", "March"}}
+				opt.Legend = LegendOption{Vertical: Ptr(true), SeriesNames: []string{"North", "South"}}
+				return opt
+			},
+			pngCRC: 0x27e888b3,
+		},
 	}
 
 	for i, tt := range tests {
@@ -1235,6 +1248,18 @@ func TestBarChartHorizontal(t *testing.T) {
 				return opt
 			},
 			pngCRC: 0xf4c06245,
+		},
+		{
+			name: "top_axis_right_categories",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{15, 32, 21}, {20, 17, 36}})
+				opt.Horizontal = true
+				opt.CategoryAxis = CategoryAxisOption{Position: PositionRight, Labels: []string{"Jan", "Feb", "Mar"}}
+				opt.ValueAxis[0] = ValueAxisOption{Position: PositionTop, Title: "Sales", Min: Ptr(0.0)}
+				opt.Legend.SeriesNames = []string{"North", "South"}
+				return opt
+			},
+			pngCRC: 0xe8a57a85,
 		},
 	}
 
