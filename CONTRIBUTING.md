@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest in contributing to go-analyze/charts!
+Thank you for your interest in helping contribute to go-analyze/charts!
 
 ## Getting Started
 
@@ -21,10 +21,11 @@ make test
 
 **Available Commands:**
 ```bash
-make test        # Run tests with race detection and coverage
-make test-cover  # Generate HTML coverage report
-make bench       # Run benchmarks
-make lint        # Run linting and static analysis
+make test          # Run tests with race detection and coverage
+make test-update   # Regenerate all SVG golden files in testdata/svg
+make test-cover    # Generate HTML coverage report
+make bench         # Run benchmarks
+make lint          # Run linting and static analysis
 ```
 
 **Before submitting changes:**
@@ -40,6 +41,26 @@ make lint        # Run linting and static analysis
 4. Commit with clear, descriptive messages
 5. Push to your fork and open a pull request
 6. Describe your changes and link any related issues
+
+## Project Standards
+
+### Comments
+
+Comments should be clear and concise. Describe non-obvious context, not what the code obviously does.
+
+### Visual Changes
+
+Any change that alters rendered output needs a matching visual test update:
+
+- Update existing SVG golden files when rendering changes intentionally
+- Add new golden test cases when the change is not already covered
+
+Include new or regenerated golden files (generated with `make test-update`) in the PR so the visual change can be reviewed from the test diff alone.
+
+## Testing Guidelines
+
+- Assertions rely on `testify` (`require` for setup, `assert` for assertions)
+- Avoid assertion messages unless the message provides context outside of the test point or the variables being evaluated
 
 ## Need Help?
 
