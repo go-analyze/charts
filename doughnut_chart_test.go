@@ -1,6 +1,8 @@
 package charts
 
 import (
+	"bytes"
+	"image/png"
 	"math"
 	"strconv"
 	"strings"
@@ -316,6 +318,45 @@ func validateDoughnutChartRender(t *testing.T, svgP, pngP *Painter, opt Doughnut
 	rasterData, err := pngP.Bytes()
 	require.NoError(t, err)
 	assertEqualPNGCRC(t, expectedCRC, rasterData)
+}
+
+func TestDoughnutChartTransparentCenter(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name       string
+		background Color
+		values     []float64
+	}{
+		{"transparent", ColorTransparent, []float64{100}},
+		{"translucent", ColorBlue.WithAlpha(128), []float64{1, 2, 3}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			opt := NewDoughnutChartOptionWithData(tt.values)
+			opt.Theme = opt.Theme.WithBackgroundColor(tt.background)
+			opt.Legend.Show = Ptr(false)
+			for i := range opt.SeriesList {
+				opt.SeriesList[i].Label.Show = Ptr(false)
+			}
+
+			p := NewPainter(PainterOptions{OutputFormat: ChartOutputPNG, Width: 200, Height: 200})
+			require.NoError(t, p.DoughnutChart(opt))
+			data, err := p.Bytes()
+			require.NoError(t, err)
+			img, err := png.Decode(bytes.NewReader(data))
+			require.NoError(t, err)
+			_, _, _, center := img.At(100, 100).RGBA()
+			_, _, _, ring := img.At(155, 100).RGBA()
+			assert.Equal(t, uint32(tt.background.A)*0x101, center)
+			assert.Equal(t, uint32(0xffff), ring)
+
+			p = NewPainter(PainterOptions{OutputFormat: ChartOutputSVG, Width: 200, Height: 200})
+			require.NoError(t, p.DoughnutChart(opt))
+			data, err = p.Bytes()
+			require.NoError(t, err)
+			assertTestdataSVG(t, data)
+		})
+	}
 }
 
 func TestDoughnutChartSingleSeries(t *testing.T) {

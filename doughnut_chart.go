@@ -139,7 +139,17 @@ func (d *doughnutChart) renderChart(result *defaultRenderResult) (Box, error) {
 		}
 	}
 
-	sectors, err := renderPie(seriesPainter, cx, cy, diameter, radiusRing, total, !centerLabels,
+	// A background with alpha cannot cover a pie without showing the slices through it.
+	background := opt.Theme.GetBackgroundColor()
+	if background.IsZero() {
+		background = ColorWhite
+	}
+	var innerRadius float64
+	if background.A < 255 {
+		innerRadius = radiusCenter
+	}
+
+	sectors, err := renderPie(seriesPainter, cx, cy, diameter, radiusRing, innerRadius, total, !centerLabels,
 		opt.SeriesList.toPieSeriesList(), opt.Theme, opt.SegmentGap, radiusFactorDefault)
 	if err != nil {
 		msg := strings.ReplaceAll(err.Error(), "pie", "doughnut")
@@ -147,14 +157,9 @@ func (d *doughnutChart) renderChart(result *defaultRenderResult) (Box, error) {
 		return BoxZero, errors.New(msg)
 	}
 
-	// Draw doughnut center / hole
-	circleColor := opt.Theme.GetBackgroundColor()
-	if circleColor.IsZero() {
-		circleColor = ColorWhite
-	} else if circleColor.A != 255 {
-		circleColor = circleColor.WithAlpha(255)
+	if background.A == 255 {
+		seriesPainter.Circle(radiusCenter, cx, cy, background, background, 0.0)
 	}
-	seriesPainter.Circle(radiusCenter, cx, cy, circleColor, circleColor, 0.0)
 
 	if centerLabels {
 		placements := placeCenterLabelsWithCollisionResolution(seriesPainter, opt, cx, cy, radiusCenter, sectors)

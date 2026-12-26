@@ -184,12 +184,12 @@ func (p *pieChart) renderChart(result *defaultRenderResult) (Box, error) {
 		return p.p.box, nil
 	}
 
-	_, err := renderPie(seriesPainter, cx, cy, diameter, radius, total, true, opt.SeriesList,
+	_, err := renderPie(seriesPainter, cx, cy, diameter, radius, 0, total, true, opt.SeriesList,
 		opt.Theme, opt.SegmentGap, defaultPieRadiusFactor)
 	return p.p.box, err
 }
 
-func renderPie(p *Painter, cx, cy int, space, radius, total float64, renderLabels bool, seriesList PieSeriesList,
+func renderPie(p *Painter, cx, cy int, space, radius, innerRadius, total float64, renderLabels bool, seriesList PieSeriesList,
 	theme ColorPalette, sliceGap, defaultRadiusFactor float64) ([]sector, error) {
 	if len(seriesList) == 0 {
 		return nil, nil
@@ -238,10 +238,16 @@ func renderPie(p *Painter, cx, cy int, space, radius, total float64, renderLabel
 	var prevY, maxY int
 	minY := cy * 2 // initialize to bottom of canvas
 	for _, s := range sectors {
-		// draw the pie slice
-		p.moveTo(cx, cy)
-		p.arcTo(cx, cy, s.radius, s.radius, s.startAngle, s.delta)
-		p.lineTo(cx, cy)
+		if innerRadius > 0 {
+			// Trace the inner edge in reverse to leave the center untouched.
+			r := min(innerRadius, s.radius)
+			p.arcTo(cx, cy, s.radius, s.radius, s.startAngle, s.delta)
+			p.arcTo(cx, cy, r, r, s.startAngle+s.delta, -s.delta)
+		} else {
+			p.moveTo(cx, cy)
+			p.arcTo(cx, cy, s.radius, s.radius, s.startAngle, s.delta)
+			p.lineTo(cx, cy)
+		}
 		p.close()
 		if sliceGap > 0 {
 			p.fillStroke(s.color, theme.GetBackgroundColor(), sliceGap)

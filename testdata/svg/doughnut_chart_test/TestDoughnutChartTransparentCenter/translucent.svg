@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200"><path d="M 0 0
+L 200 0
+L 200 200
+L 0 200
+L 0 0" style="stroke:none;fill:rgba(0,0,255,0.502)"/><path d="M 100 36
+A 64 64 0 0 1 155.43 68
+L 133.26 80.8
+A 38.4 38.4 0 0 0 100 61.6
+Z" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 155.43 68
+A 64 64 0 0 1 100 164
+L 100 138.4
+A 38.4 38.4 0 0 0 133.26 80.8
+Z" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 100 164
+A 64 64 0 0 1 100 36
+L 100 61.6
+A 38.4 38.4 0 0 0 100 138.4
+Z" style="stroke:none;fill:rgb(250,200,88)"/></svg>
