@@ -1,6 +1,7 @@
 package charts
 
 import (
+	"encoding/xml"
 	"strconv"
 	"testing"
 
@@ -172,6 +173,46 @@ func TestAxisRender(t *testing.T) {
 			data, err := p.Bytes()
 			require.NoError(t, err)
 			assertTestdataSVG(t, data)
+		})
+	}
+}
+
+func TestTopCategoryAxis(t *testing.T) {
+	t.Parallel()
+
+	for _, kind := range []string{"line", "bar"} {
+		t.Run(kind, func(t *testing.T) {
+			p := NewPainter(PainterOptions{OutputFormat: ChartOutputSVG, Width: 500, Height: 300})
+			data := [][]float64{{20, 45, 70}}
+			axis := CategoryAxisOption{Position: PositionTop, Title: "Quarter", Labels: []string{"Jan", "Feb", "Mar"}}
+			if kind == "line" {
+				opt := NewLineChartOptionWithData(data)
+				opt.XAxis = axis
+				require.NoError(t, p.LineChart(opt))
+			} else {
+				opt := NewBarChartOptionWithData(data)
+				opt.CategoryAxis = axis
+				require.NoError(t, p.BarChart(opt))
+			}
+
+			svg, err := p.Bytes()
+			require.NoError(t, err)
+			var doc struct {
+				Text []struct {
+					Y     int    `xml:"y,attr"`
+					Label string `xml:",chardata"`
+				} `xml:"text"`
+			}
+			require.NoError(t, xml.Unmarshal(svg, &doc))
+			y := make(map[string]int)
+			for _, text := range doc.Text {
+				y[text.Label] = text.Y
+			}
+			require.Positive(t, y[axis.Title])
+			for _, label := range axis.Labels {
+				require.Less(t, y[axis.Title], y[label])
+				require.Less(t, y[label], p.Height()/2)
+			}
 		})
 	}
 }

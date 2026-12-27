@@ -80,17 +80,15 @@ func normalizeBarAxisPositions(horizontal bool, catAxis *CategoryAxisOption, val
 		if p := catAxis.Position; p != "" && p != PositionLeft && p != PositionRight {
 			catAxis.Position = PositionLeft
 		}
-		// value axis on X: only bottom supported
-		// TODO - top-positioned value axis rendering is not yet supported
+		// value axis on X: bottom and top supported
 		for i := range valAxes {
-			if p := valAxes[i].Position; p != "" && p != PositionBottom {
+			if p := valAxes[i].Position; p != "" && p != PositionBottom && p != PositionTop {
 				valAxes[i].Position = PositionBottom
 			}
 		}
 	} else {
-		// category axis on X: only bottom supported
-		// TODO - top-positioned category axis rendering for vertical bars is not yet supported
-		if p := catAxis.Position; p != "" && p != PositionBottom {
+		// category axis on X: bottom and top supported
+		if p := catAxis.Position; p != "" && p != PositionBottom && p != PositionTop {
 			catAxis.Position = PositionBottom
 		}
 		// value axis on Y: left/right supported
@@ -255,9 +253,13 @@ func (b *barChart) renderVerticalBars(result *defaultRenderResult) (Box, error) 
 		yRange := result.valueAxisRanges[series.YAxisIndex]
 		baselineValue := max(min(0.0, yRange.max), yRange.min) // bars extend from zero, clamped to the axis range
 		basePx := yRange.getRestHeight(baselineValue)
-		// a baseline resting on the x-axis line (range minimum) needs bars to stop one row short of it
+		// Leave one row for the category axis stroke when it coincides with the baseline.
+		axisValue := yRange.min
+		if opt.CategoryAxis.Position == PositionTop && !flagIs(false, opt.CategoryAxis.Show) {
+			axisValue = yRange.max
+		}
 		baseGap := 0
-		if baselineValue == yRange.min {
+		if baselineValue == axisValue {
 			baseGap = 1
 		}
 		seriesThemeIndex := index
@@ -498,7 +500,7 @@ func (b *barChart) Render() (Box, error) {
 		opt.Legend.Symbol = SymbolSquare
 	}
 
-	// TODO - support dual horizontal value axis when top x-axis rendering is added
+	// TODO - support dual horizontal value axes
 	if opt.Horizontal && len(opt.ValueAxis) > 1 {
 		return BoxZero, errors.New("dual value axes with horizontal bars is not supported")
 	}

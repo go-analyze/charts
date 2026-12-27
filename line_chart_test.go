@@ -1258,6 +1258,16 @@ func TestLineChart(t *testing.T) {
 			},
 			pngCRC: 0x9385e79e,
 		},
+		{
+			name: "top_axis_vertical_legend",
+			makeOptions: func() LineChartOption {
+				opt := NewLineChartOptionWithData([][]float64{{15, 32, 21}, {20, 17, 36}})
+				opt.XAxis = CategoryAxisOption{Position: PositionTop, Title: "Month", Labels: []string{"January", "February", "March"}}
+				opt.Legend = LegendOption{Vertical: Ptr(true), SeriesNames: []string{"North Region", "Southern District"}}
+				return opt
+			},
+			pngCRC: 0xb546da59,
+		},
 	}
 
 	for i, tt := range tests {

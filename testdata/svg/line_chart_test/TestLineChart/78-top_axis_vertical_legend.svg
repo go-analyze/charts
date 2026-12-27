@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400"><path d="M 0 0
+L 600 0
+L 600 400
+L 0 400
+L 0 0" style="stroke:none;fill:white"/><path d="M 20 29
+L 50 29" style="stroke-width:3;stroke:rgb(84,112,198);fill:none"/><circle cx="35" cy="29" r="5" style="stroke-width:3;stroke:rgb(84,112,198);fill:rgb(84,112,198)"/><circle cx="35" cy="29" r="2" style="stroke-width:3;stroke:white;fill:white"/><text x="52" y="35" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">North Region</text><path d="M 20 49
+L 50 49" style="stroke-width:3;stroke:rgb(145,204,117);fill:none"/><circle cx="35" cy="49" r="5" style="stroke-width:3;stroke:rgb(145,204,117);fill:rgb(145,204,117)"/><circle cx="35" cy="49" r="2" style="stroke-width:3;stroke:white;fill:white"/><text x="52" y="55" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Southern District</text><text x="19" y="124" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">37.5</text><text x="32" y="152" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">35</text><text x="19" y="181" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">32.5</text><text x="32" y="210" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">30</text><text x="19" y="239" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">27.5</text><text x="32" y="268" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">25</text><text x="19" y="297" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">22.5</text><text x="32" y="326" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">20</text><text x="19" y="355" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">17.5</text><text x="32" y="384" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">15</text><path d="M 57 118
+L 580 118" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 147
+L 580 147" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 176
+L 580 176" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 205
+L 580 205" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 234
+L 580 234" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 263
+L 580 263" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 292
+L 580 292" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 321
+L 580 321" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 350
+L 580 350" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><text x="297" y="91" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">Month</text><path d="M 61 118
+L 580 118" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 61 118
+L 61 113" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 234 118
+L 234 113" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 407 118
+L 407 113" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 580 118
+L 580 113" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><text x="118" y="111" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">January</text><text x="288" y="111" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">February</text><text x="470" y="111" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">March</text><path d="M 147 380
+L 320 183
+L 493 311" style="stroke-width:2;stroke:rgb(84,112,198);fill:none"/><circle cx="147" cy="380" r="2.4" style="stroke-width:1;stroke:rgb(84,112,198);fill:white"/><circle cx="320" cy="183" r="2.4" style="stroke-width:1;stroke:rgb(84,112,198);fill:white"/><circle cx="493" cy="311" r="2.4" style="stroke-width:1;stroke:rgb(84,112,198);fill:white"/><path d="M 147 322
+L 320 357
+L 493 136" style="stroke-width:2;stroke:rgb(145,204,117);fill:none"/><circle cx="147" cy="322" r="2.4" style="stroke-width:1;stroke:rgb(145,204,117);fill:white"/><circle cx="320" cy="357" r="2.4" style="stroke-width:1;stroke:rgb(145,204,117);fill:white"/><circle cx="493" cy="136" r="2.4" style="stroke-width:1;stroke:rgb(145,204,117);fill:white"/></svg>

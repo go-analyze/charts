@@ -17,7 +17,6 @@ type CategoryAxisOption struct {
 	// Labels provides labels for each value on the axis. Indices must match series data indices.
 	Labels []string
 	// Position controls the physical axis placement. All four position constants are accepted.
-	// TODO - top-positioned category axis rendering for vertical bars is not yet supported.
 	Position string
 	// BoundaryGap specifies that the chart should have additional space on the left and right, with data points being
 	// centered between two axis ticks. Default is set based on the dataset density / size to produce an easy-to-read
@@ -94,7 +93,6 @@ type ValueAxisOption struct {
 	// Labels provides labels for each value on the axis.
 	Labels []string
 	// Position controls the physical axis placement. All four position constants are accepted.
-	// TODO - top-positioned value axis rendering is not yet supported.
 	Position string
 	// LabelFontStyle specifies the font configuration for each label.
 	LabelFontStyle FontStyle
@@ -152,6 +150,7 @@ func (opt *ValueAxisOption) toAxisOption(yAxisRange axisRange) axisOption {
 }
 
 const axisMargin = 4
+const horizontalLabelGap = 2
 const minimumAxisLabels = 2            // 2 labels so range is fully shown
 const minimumHorizontalAxisHeight = 24 // too small looks too crowded to the chart data, notable for horizontal bar charts
 const boundaryGapDefaultThreshold = 40
@@ -242,7 +241,7 @@ func (a *axisPainter) Render() (Box, error) {
 	tickLength := getDefaultInt(opt.tickLength, 5)
 	labelMargin := getDefaultInt(opt.labelMargin, 5)
 	if !isVertical {
-		labelMargin = 2
+		labelMargin = horizontalLabelGap
 	}
 	var axisNeededWidth, axisNeededHeight int
 	if isVertical {
@@ -283,7 +282,7 @@ func (a *axisPainter) Render() (Box, error) {
 		case PositionRight:
 			padding.Left = top.Width() - axisNeededWidth // margin not needed here
 		case PositionTop:
-			padding.Top = top.Height() - axisNeededHeight
+			padding.Bottom = top.Height() - axisNeededHeight
 		default: // PositionBottom
 			padding.Top = top.Height() - axisNeededHeight - axisMargin
 		}
@@ -305,7 +304,7 @@ func (a *axisPainter) Render() (Box, error) {
 			child.Text(opt.title, xTitle, yTitle, DegreesToRadians(90), opt.titleFontStyle)
 		case PositionTop:
 			xTitle := (child.Width() - titleBox.Width()) >> 1
-			yTitle := titleShift >> 1
+			yTitle := titleBox.Height()
 			child.Text(opt.title, xTitle, yTitle, 0, opt.titleFontStyle)
 		default: // PositionBottom
 			xTitle := (child.Width() - titleBox.Width()) >> 1
@@ -405,10 +404,11 @@ func (a *axisPainter) Render() (Box, error) {
 		labelPadding.Left = tickLength + labelMargin
 		labelPadding.Top = -2
 		labelPadding.Bottom = 4
-	case PositionTop:
-		labelPadding.Bottom = tickLength + labelMargin
-	default: // PositionBottom
+	default:
 		labelPadding.Top = tickLength + labelMargin
+		if opt.position == PositionTop {
+			labelPadding.Top = child.Height() - tickLength - horizontalLabelGap
+		}
 		if opt.aRange.labelRotation != 0 {
 			flatWidth, flatHeight :=
 				top.measureTextMaxWidthHeight(opt.aRange.labels, 0, opt.aRange.labelFontStyle)
