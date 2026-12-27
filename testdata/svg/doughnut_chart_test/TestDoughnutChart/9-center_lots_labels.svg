@@ -2,47 +2,47 @@
 L 580 20
 L 580 380
 L 20 380
-L 20 20" style="stroke:none;fill:white"/><path d="M 300 200
-L 440.45 87.42
+L 20 20" style="stroke:none;fill:white"/><path d="M 440.45 87.42
 A 180 180 0 0 1 476.01 162.29
-L 300 200
-Z" style="stroke:none;fill:rgb(250,200,88)"/><path d="M 300 200
-L 368.55 33.56
+L 405.6 177.37
+A 108 108 0 0 0 384.27 132.45
+Z" style="stroke:none;fill:rgb(250,200,88)"/><path d="M 368.55 33.56
 A 180 180 0 0 1 440.45 87.42
-L 300 200
-Z" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 300 200
-L 300 20
+L 384.27 132.45
+A 108 108 0 0 0 341.13 100.14
+Z" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 300 20
 A 180 180 0 0 1 368.55 33.56
-L 300 200
-Z" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 300 200
-L 476.01 162.29
+L 341.13 100.14
+A 108 108 0 0 0 300 92
+Z" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 476.01 162.29
 A 180 180 0 0 1 475.05 241.91
-L 300 200
-Z" style="stroke:none;fill:rgb(238,102,102)"/><path d="M 300 200
-L 475.05 241.91
+L 405.03 225.14
+A 108 108 0 0 0 405.6 177.37
+Z" style="stroke:none;fill:rgb(238,102,102)"/><path d="M 475.05 241.91
 A 180 180 0 0 1 443.64 308.48
-L 300 200
-Z" style="stroke:none;fill:rgb(115,192,222)"/><path d="M 300 200
-L 443.64 308.48
+L 386.19 265.09
+A 108 108 0 0 0 405.03 225.14
+Z" style="stroke:none;fill:rgb(115,192,222)"/><path d="M 443.64 308.48
 A 180 180 0 0 1 327.58 377.87
-L 300 200
-Z" style="stroke:none;fill:rgb(59,162,114)"/><path d="M 300 200
-L 327.58 377.87
+L 316.55 306.72
+A 108 108 0 0 0 386.19 265.09
+Z" style="stroke:none;fill:rgb(59,162,114)"/><path d="M 327.58 377.87
 A 180 180 0 0 1 121.95 226.44
-L 300 200
-Z" style="stroke:none;fill:rgb(252,132,82)"/><path d="M 300 200
-L 121.95 226.44
+L 193.17 215.87
+A 108 108 0 0 0 316.55 306.72
+Z" style="stroke:none;fill:rgb(252,132,82)"/><path d="M 121.95 226.44
 A 180 180 0 0 1 128.13 146.51
-L 300 200
-Z" style="stroke:none;fill:rgb(154,96,180)"/><path d="M 300 200
-L 128.13 146.51
+L 196.88 167.9
+A 108 108 0 0 0 193.17 215.87
+Z" style="stroke:none;fill:rgb(154,96,180)"/><path d="M 128.13 146.51
 A 180 180 0 0 1 221.46 38.04
-L 300 200
-Z" style="stroke:none;fill:rgb(234,124,204)"/><path d="M 300 200
-L 221.46 38.04
+L 252.88 102.82
+A 108 108 0 0 0 196.88 167.9
+Z" style="stroke:none;fill:rgb(234,124,204)"/><path d="M 221.46 38.04
 A 180 180 0 0 1 300 20
-L 300 200
-Z" style="stroke:none;fill:rgb(124,142,199)"/><circle cx="300" cy="200" r="108" style="stroke:none;fill:white"/><path d="M 341 101
+L 300 92
+A 108 108 0 0 0 252.88 102.82
+Z" style="stroke:none;fill:rgb(124,142,199)"/><path d="M 341 101
 L 344 106" style="stroke-width:2;stroke:rgb(84,112,198);fill:none"/><text x="259" y="120" style="stroke:none;fill:rgb(70,70,70);font-size:13.3px;font-family:'Roboto Medium',sans-serif">Cyprus: 6.21%</text><path d="M 361 112
 L 355 120" style="stroke-width:2;stroke:rgb(145,204,117);fill:none"/><text x="258" y="134" style="stroke:none;fill:rgb(70,70,70);font-size:13.3px;font-family:'Roboto Medium',sans-serif">Denmark: 8.02%</text><path d="M 393 147
 L 378 155" style="stroke-width:2;stroke:rgb(250,200,88);fill:none"/><text x="290" y="162" style="stroke:none;fill:rgb(70,70,70);font-size:13.3px;font-family:'Roboto Medium',sans-serif">Estonia: 7.39%</text><path d="M 407 193

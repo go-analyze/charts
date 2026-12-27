@@ -1,8 +1,6 @@
 package charts
 
 import (
-	"bytes"
-	"image/png"
 	"math"
 	"strconv"
 	"strings"
@@ -76,13 +74,13 @@ func TestDoughnutChart(t *testing.T) {
 				opt.Legend.Vertical = nil
 				return opt
 			},
-			pngCRC: 0x1dfaf5c5,
+			pngCRC: 0xa93824ab,
 		},
 		{
 			name:        "basic_themed",
 			themed:      true,
 			makeOptions: makeBasicDoughnutChartOption,
-			pngCRC:      0xaefbce2e,
+			pngCRC:      0x8bd4359b,
 		},
 		{
 			name: "custom_fonts",
@@ -94,7 +92,7 @@ func TestDoughnutChart(t *testing.T) {
 				opt.Title.FontStyle = customFont
 				return opt
 			},
-			pngCRC: 0xea2cc36d,
+			pngCRC: 0x250c6c4a,
 		},
 		{
 			name: "variable_series_radius",
@@ -105,7 +103,7 @@ func TestDoughnutChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0x918f8b8a,
+			pngCRC: 0x118fdd4a,
 		},
 		{
 			name: "center_radius_small",
@@ -117,7 +115,7 @@ func TestDoughnutChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0xa41dc737,
+			pngCRC: 0x44d5c1c1,
 		},
 		{
 			name: "center_radius_large",
@@ -130,7 +128,7 @@ func TestDoughnutChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0xfb49f909,
+			pngCRC: 0x3de8a725,
 		},
 		{
 			name: "segment_gap",
@@ -139,7 +137,7 @@ func TestDoughnutChart(t *testing.T) {
 				opt.SegmentGap = 20.0
 				return opt
 			},
-			pngCRC: 0x8457138f,
+			pngCRC: 0x6775e5b4,
 		},
 		{
 			name: "center_sum",
@@ -150,7 +148,7 @@ func TestDoughnutChart(t *testing.T) {
 				opt.CenterValuesFontStyle.FontColor = ColorNavy
 				return opt
 			},
-			pngCRC: 0x5202cb27,
+			pngCRC: 0xcdf1e508,
 		},
 		{
 			name: "center_labels",
@@ -162,7 +160,7 @@ func TestDoughnutChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0xfb62818c,
+			pngCRC: 0xebc0a67a,
 		},
 		{
 			name: "center_lots_labels",
@@ -184,7 +182,7 @@ func TestDoughnutChart(t *testing.T) {
 					},
 				}
 			},
-			pngCRC: 0x3eaba618,
+			pngCRC: 0x27a7c8b6,
 		},
 		{
 			name: "styled_custom_labels",
@@ -236,7 +234,7 @@ func TestDoughnutChart(t *testing.T) {
 					},
 				}
 			},
-			pngCRC: 0xaa508351,
+			pngCRC: 0x65c772e2,
 		},
 		{
 			name: "empty_series",
@@ -263,6 +261,25 @@ func TestDoughnutChart(t *testing.T) {
 				return opt
 			},
 			pngCRC: 0x1b53fe1b,
+		},
+		{
+			name: "transparent_single_series",
+			makeOptions: func() DoughnutChartOption {
+				opt := makeMinimalDoughnutChartOption()
+				opt.SeriesList = opt.SeriesList[:1]
+				opt.Theme = GetDefaultTheme().WithBackgroundColor(ColorTransparent)
+				return opt
+			},
+			pngCRC: 0x78746921,
+		},
+		{
+			name: "translucent_background",
+			makeOptions: func() DoughnutChartOption {
+				opt := makeMinimalDoughnutChartOption()
+				opt.Theme = GetDefaultTheme().WithBackgroundColor(ColorBlue.WithAlpha(128))
+				return opt
+			},
+			pngCRC: 0x0f99ad0e,
 		},
 	}
 
@@ -320,45 +337,6 @@ func validateDoughnutChartRender(t *testing.T, svgP, pngP *Painter, opt Doughnut
 	assertEqualPNGCRC(t, expectedCRC, rasterData)
 }
 
-func TestDoughnutChartTransparentCenter(t *testing.T) {
-	t.Parallel()
-
-	for _, tt := range []struct {
-		name       string
-		background Color
-		values     []float64
-	}{
-		{"transparent", ColorTransparent, []float64{100}},
-		{"translucent", ColorBlue.WithAlpha(128), []float64{1, 2, 3}},
-	} {
-		t.Run(tt.name, func(t *testing.T) {
-			opt := NewDoughnutChartOptionWithData(tt.values)
-			opt.Theme = opt.Theme.WithBackgroundColor(tt.background)
-			opt.Legend.Show = Ptr(false)
-			for i := range opt.SeriesList {
-				opt.SeriesList[i].Label.Show = Ptr(false)
-			}
-
-			p := NewPainter(PainterOptions{OutputFormat: ChartOutputPNG, Width: 200, Height: 200})
-			require.NoError(t, p.DoughnutChart(opt))
-			data, err := p.Bytes()
-			require.NoError(t, err)
-			img, err := png.Decode(bytes.NewReader(data))
-			require.NoError(t, err)
-			_, _, _, center := img.At(100, 100).RGBA()
-			_, _, _, ring := img.At(155, 100).RGBA()
-			assert.Equal(t, uint32(tt.background.A)*0x101, center)
-			assert.Equal(t, uint32(0xffff), ring)
-
-			p = NewPainter(PainterOptions{OutputFormat: ChartOutputSVG, Width: 200, Height: 200})
-			require.NoError(t, p.DoughnutChart(opt))
-			data, err = p.Bytes()
-			require.NoError(t, err)
-			assertTestdataSVG(t, data)
-		})
-	}
-}
-
 func TestDoughnutChartSingleSeries(t *testing.T) {
 	t.Parallel()
 
@@ -367,8 +345,8 @@ func TestDoughnutChartSingleSeries(t *testing.T) {
 	data, err := p.Bytes()
 	require.NoError(t, err)
 
-	// a full circle sweep must render as two arc segments, a single one has coincident endpoints
-	assert.Equal(t, 2, strings.Count(string(data), "A "))
+	// A full ring needs two arcs for each of its outer and inner edges.
+	assert.Equal(t, 4, strings.Count(string(data), "A "))
 }
 
 func TestDoughnutChartNullValue(t *testing.T) {
@@ -382,8 +360,8 @@ func TestDoughnutChartNullValue(t *testing.T) {
 		data, err := p.Bytes()
 		require.NoError(t, err)
 
-		// the null series has no sector, leaving a single full circle sweep of two arc segments
-		assert.Equal(t, 2, strings.Count(string(data), "A "))
+		// The null series leaves one full ring.
+		assert.Equal(t, 4, strings.Count(string(data), "A "))
 	})
 	t.Run("all_null", func(t *testing.T) {
 		p := NewPainter(PainterOptions{OutputFormat: ChartOutputSVG, Width: 600, Height: 400})
@@ -405,8 +383,8 @@ func TestDoughnutChartNullValue(t *testing.T) {
 			data, err := p.Bytes()
 			req.NoError(err)
 
-			// the non-finite series is skipped like a null, leaving one real sector arc sweep
-			assert.Equal(t, 2, strings.Count(string(data), "A "))
+			// Non-finite values are skipped like nulls, leaving one full ring.
+			assert.Equal(t, 4, strings.Count(string(data), "A "))
 		}
 	})
 }

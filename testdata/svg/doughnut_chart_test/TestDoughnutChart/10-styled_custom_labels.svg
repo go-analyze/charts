@@ -2,10 +2,10 @@
 L 580 20
 L 580 380
 L 20 380
-L 20 20" style="stroke:none;fill:white"/><path d="M 300 200
-L 300 56
+L 20 20" style="stroke:none;fill:white"/><path d="M 300 56
 A 144 144 0 0 1 424.85 271.75
-L 300 200
+L 374.91 243.05
+A 86.4 86.4 0 0 0 300 113.6
 Z" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 424 128
 L 437 121
 M 437 121
@@ -22,10 +22,10 @@ A 4 4 0 0 1 451 127
 L 451 111
 L 451 111
 A 4 4 0 0 1 455 107
-Z" style="stroke:none;fill:blue"/><text x="455" y="127" style="stroke:none;fill:white;font-size:16px;font-family:'Roboto Medium',sans-serif">📊 Analytics</text><path d="M 300 200
-L 424.85 271.75
+Z" style="stroke:none;fill:blue"/><text x="455" y="127" style="stroke:none;fill:white;font-size:16px;font-family:'Roboto Medium',sans-serif">📊 Analytics</text><path d="M 424.85 271.75
 A 144 144 0 0 1 241.51 331.59
-L 300 200
+L 264.91 278.95
+A 86.4 86.4 0 0 0 374.91 243.05
 Z" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 344 336
 L 349 351
 M 349 351
@@ -42,10 +42,10 @@ A 6 6 0 0 1 363 355
 L 363 343
 L 363 343
 A 6 6 0 0 1 369 337
-Z" style="stroke:none;fill:red"/><text x="367" y="357" style="stroke:none;fill:white;font-size:16px;font-family:'Roboto Medium',sans-serif">Marketing</text><path d="M 300 200
-L 241.51 331.59
+Z" style="stroke:none;fill:red"/><text x="367" y="357" style="stroke:none;fill:white;font-size:16px;font-family:'Roboto Medium',sans-serif">Marketing</text><path d="M 241.51 331.59
 A 144 144 0 0 1 156 199.21
-L 300 200
+L 213.6 199.53
+A 86.4 86.4 0 0 0 264.91 278.95
 Z" style="stroke:none;fill:rgb(250,200,88)"/><path d="M 180 278
 L 167 286
 M 167 286
@@ -62,15 +62,15 @@ A 3 3 0 0 1 96 293
 L 96 276
 L 96 276
 A 3 3 0 0 1 99 273
-Z" style="stroke-width:2;stroke:red;fill:lime"/><text x="100" y="292" style="stroke:none;fill:black;font-size:14.7px;font-family:'Roboto Medium',sans-serif">💰 Sales</text><path d="M 300 200
-L 156 199.21
+Z" style="stroke-width:2;stroke:red;fill:lime"/><text x="100" y="292" style="stroke:none;fill:black;font-size:14.7px;font-family:'Roboto Medium',sans-serif">💰 Sales</text><path d="M 156 199.21
 A 144 144 0 0 1 218.81 81.07
-L 300 200
+L 251.29 128.64
+A 86.4 86.4 0 0 0 213.6 199.53
 Z" style="stroke:none;fill:rgb(238,102,102)"/><path d="M 173 133
 L 160 126
 M 160 126
-L 145 126" style="stroke-width:1;stroke:rgb(238,102,102);fill:none"/><text x="81" y="132" style="stroke:none;fill:rgb(255,165,0);font-size:17.3px;font-family:'Roboto Medium',sans-serif">❓ Support</text><path d="M 300 200
-L 218.81 81.07
+L 145 126" style="stroke-width:1;stroke:rgb(238,102,102);fill:none"/><text x="81" y="132" style="stroke:none;fill:rgb(255,165,0);font-size:17.3px;font-family:'Roboto Medium',sans-serif">❓ Support</text><path d="M 218.81 81.07
 A 144 144 0 0 1 300 56
-L 300 200
-Z" style="stroke:none;fill:rgb(115,192,222)"/><circle cx="300" cy="200" r="86.4" style="stroke:none;fill:white"/></svg>
+L 300 113.6
+A 86.4 86.4 0 0 0 251.29 128.64
+Z" style="stroke:none;fill:rgb(115,192,222)"/></svg>

@@ -139,26 +139,12 @@ func (d *doughnutChart) renderChart(result *defaultRenderResult) (Box, error) {
 		}
 	}
 
-	// A background with alpha cannot cover a pie without showing the slices through it.
-	background := opt.Theme.GetBackgroundColor()
-	if background.IsZero() {
-		background = ColorWhite
-	}
-	var innerRadius float64
-	if background.A < 255 {
-		innerRadius = radiusCenter
-	}
-
-	sectors, err := renderPie(seriesPainter, cx, cy, diameter, radiusRing, innerRadius, total, !centerLabels,
+	sectors, err := renderPie(seriesPainter, cx, cy, diameter, radiusRing, radiusCenter, total, !centerLabels,
 		opt.SeriesList.toPieSeriesList(), opt.Theme, opt.SegmentGap, radiusFactorDefault)
 	if err != nil {
 		msg := strings.ReplaceAll(err.Error(), "pie", "doughnut")
 		msg = strings.ReplaceAll(msg, "Pie", "Doughnut")
 		return BoxZero, errors.New(msg)
-	}
-
-	if background.A == 255 {
-		seriesPainter.Circle(radiusCenter, cx, cy, background, background, 0.0)
 	}
 
 	if centerLabels {
