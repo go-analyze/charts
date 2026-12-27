@@ -139,22 +139,13 @@ func (d *doughnutChart) renderChart(result *defaultRenderResult) (Box, error) {
 		}
 	}
 
-	sectors, err := renderPie(seriesPainter, cx, cy, diameter, radiusRing, total, !centerLabels,
+	sectors, err := renderPie(seriesPainter, cx, cy, diameter, radiusRing, radiusCenter, total, !centerLabels,
 		opt.SeriesList.toPieSeriesList(), opt.Theme, opt.SegmentGap, radiusFactorDefault)
 	if err != nil {
 		msg := strings.ReplaceAll(err.Error(), "pie", "doughnut")
 		msg = strings.ReplaceAll(msg, "Pie", "Doughnut")
 		return BoxZero, errors.New(msg)
 	}
-
-	// Draw doughnut center / hole
-	circleColor := opt.Theme.GetBackgroundColor()
-	if circleColor.IsZero() {
-		circleColor = ColorWhite
-	} else if circleColor.A != 255 {
-		circleColor = circleColor.WithAlpha(255)
-	}
-	seriesPainter.Circle(radiusCenter, cx, cy, circleColor, circleColor, 0.0)
 
 	if centerLabels {
 		placements := placeCenterLabelsWithCollisionResolution(seriesPainter, opt, cx, cy, radiusCenter, sectors)
