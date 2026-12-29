@@ -62,10 +62,10 @@ L 744 343" style="stroke-width:1;stroke:rgb(34,197,94);fill:none"/><path d="M 65
 L 774 284
 L 774 299
 L 656 299
-L 656 284" style="stroke:none;fill:rgb(34,197,94)"/><path d="M 121 380
-L 269 333
-L 418 259
-L 566 244
+L 656 284" style="stroke:none;fill:rgb(34,197,94)"/><path d="M 121 417
+L 269 380
+L 418 291
+L 566 217
 L 715 247" style="stroke-width:2;stroke:red;fill:none"/><path d="M 121 269
 L 269 239
 L 418 204
@@ -74,8 +74,8 @@ L 715 192" style="stroke-width:2;stroke:rgb(217,0,116);fill:none"/><path d="M 12
 L 269 462
 L 418 396
 L 566 375
-L 715 362" style="stroke-width:2;stroke:blue;fill:none"/><path d="M 121 291
-L 269 259
-L 418 244
-L 566 259
+L 715 362" style="stroke-width:2;stroke:blue;fill:none"/><path d="M 121 343
+L 269 291
+L 418 217
+L 566 247
 L 715 291" style="stroke-width:2;stroke:green;fill:none"/></svg>

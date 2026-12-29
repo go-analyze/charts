@@ -1040,7 +1040,7 @@ func TestLineChart(t *testing.T) {
 				})
 				return opt
 			},
-			pngCRC: 0x568632fb,
+			pngCRC: 0xe101e927,
 		},
 		{
 			name: "bollinger",

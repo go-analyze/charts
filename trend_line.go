@@ -407,7 +407,8 @@ func movingAverageTrend(y []float64, window int) ([]float64, error) {
 	window = resolveTrendPeriod(window, nonNullCount)
 
 	// Compute moving average for non-null positions
-	halfWindow := window / 2
+	// An even window can't be centered exactly, so it takes the extra point from the left.
+	left, right := window/2, (window-1)/2
 	for i, v := range y {
 		if !isValidExtent(v) {
 			continue
@@ -416,8 +417,8 @@ func movingAverageTrend(y []float64, window int) ([]float64, error) {
 		// Calculate average of surrounding non-null values within window
 		var sum float64
 		var count int
-		start := max(0, i-halfWindow)
-		end := min(len(y)-1, i+halfWindow)
+		start := max(0, i-left)
+		end := min(len(y)-1, i+right)
 		for j := start; j <= end; j++ {
 			if isValidExtent(y[j]) {
 				sum += y[j]

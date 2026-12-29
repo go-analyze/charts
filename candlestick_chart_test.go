@@ -148,7 +148,7 @@ func TestCandlestickChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0xd9d22af7,
+			pngCRC: 0xc6053f1,
 		},
 		{
 			name: "mark_lines",

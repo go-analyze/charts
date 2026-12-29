@@ -499,6 +499,13 @@ func TestMovingAverageTrend(t *testing.T) {
 			want: []float64{1.5, 1.5, nv, 4.5, 5.0, 5.5},
 		},
 		{
+			name:   "even_window",
+			input:  []float64{10, 20, 40, 80, 160, 320},
+			window: 2,
+			// [0] has no left neighbor, all others average the value with the one before it
+			want: []float64{10, 15, 30, 60, 120, 240},
+		},
+		{
 			name:   "leading_and_trailing_nulls",
 			input:  []float64{nv, 2, 3, 4, nv},
 			window: 2,
