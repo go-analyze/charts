@@ -546,6 +546,20 @@ func TestNewViolinChartOptionWithSamples(t *testing.T) {
 	assert.InDelta(t, expectedB.Max, opt.SeriesList[1].Stats.Max, 1e-12)
 }
 
+func TestViolinSamplesLargeOffset(t *testing.T) {
+	t.Parallel()
+
+	const base = 1_700_000_000
+	samples := [][]float64{{base, base + 1, base + 2, base + 3, base + 4}}
+	opt, err := NewViolinChartOptionWithSamples(samples, 5)
+	require.NoError(t, err)
+	require.Len(t, opt.SeriesList[0].Data, 5)
+
+	svg := NewPainter(PainterOptions{OutputFormat: ChartOutputSVG, Width: 400, Height: 340})
+	png := NewPainter(PainterOptions{OutputFormat: ChartOutputPNG, Width: 400, Height: 340})
+	validateViolinChartRender(t, svg, png, opt, 0x33833705)
+}
+
 func TestViolinSamplesZeroVariance(t *testing.T) {
 	t.Parallel()
 

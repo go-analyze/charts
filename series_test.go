@@ -750,9 +750,9 @@ func TestSeriesSummary(t *testing.T) {
 			AverageIndex:      1,
 			Median:            2,
 			MedianIndex:       1,
-			StandardDeviation: 0.8164965809277263,
+			StandardDeviation: math.Sqrt(2.0 / 3.0),
 			Skewness:          0.0,
-			Kurtosis:          1.4999999999999987,
+			Kurtosis:          1.5,
 		}, seriesList[2].Summary())
 	})
 	t.Run("four_values", func(t *testing.T) {
@@ -788,6 +788,21 @@ func TestSeriesSummary(t *testing.T) {
 			Skewness:          -0.2780305556539629,
 			Kurtosis:          1.5733984487216317,
 		}, seriesList[4].Summary())
+	})
+	t.Run("large_offset", func(t *testing.T) {
+		const base = 1_700_000_000_000
+		series := LineSeries{Values: []float64{base, base + 1, GetNullValue(), base + 2, base + 3, base + 4}}
+		summary := series.Summary()
+		assert.InDelta(t, math.Sqrt2, summary.StandardDeviation, 1e-12)
+		assert.InDelta(t, 0, summary.Skewness, 1e-12)
+		assert.InDelta(t, 1.7, summary.Kurtosis, 1e-12)
+	})
+	t.Run("constant_fraction", func(t *testing.T) {
+		series := LineSeries{Values: []float64{0.1, 0.1, 0.1}}
+		summary := series.Summary()
+		assert.Zero(t, summary.StandardDeviation)
+		assert.Zero(t, summary.Skewness)
+		assert.Zero(t, summary.Kurtosis)
 	})
 	t.Run("null_only", func(t *testing.T) {
 		assert.Equal(t, PopulationSummary{

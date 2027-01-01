@@ -2709,7 +2709,7 @@ type PopulationSummary struct {
 func summarizePopulationData(data []float64) PopulationSummary {
 	var minFirstIndex, minIndex, maxFirstIndex, maxIndex int
 	minValue, maxValue := math.MaxFloat64, -math.MaxFloat64
-	var sum, sumSq, sumCu, sumQd float64
+	var sum float64
 	sortedData := make([]float64, 0, len(data))
 	for i, x := range data {
 		if !isValidExtent(x) {
@@ -2733,9 +2733,6 @@ func summarizePopulationData(data []float64) PopulationSummary {
 		}
 
 		sum += x
-		sumSq += x * x
-		sumCu += x * x * x
-		sumQd += x * x * x * x
 	}
 	slices.Sort(sortedData) // sort non-null values for median and other computations
 	ni := len(sortedData)
@@ -2753,6 +2750,9 @@ func summarizePopulationData(data []float64) PopulationSummary {
 
 	// Compute average (mean)
 	mean := sum / nf
+	if minValue == maxValue {
+		mean = minValue // Summing repeated fractions can move the mean off the only value.
+	}
 	// Compute median
 	var median float64
 	mid := ni / 2
@@ -2765,11 +2765,20 @@ func summarizePopulationData(data []float64) PopulationSummary {
 	// locate the data points closest to the average and median
 	averageIndex, medianIndex := -1, -1
 	var averageDelta, medianDelta float64
+	var sumSq, sumCu, sumQd float64
 	for i, x := range data {
 		if !isValidExtent(x) {
 			continue
 		}
-		if d := math.Abs(x - mean); averageIndex < 0 || d < averageDelta {
+		// Accumulate central moments directly. Subtracting raw moments loses
+		// the spread of tightly clustered values with a large common offset.
+		delta := x - mean
+		sq := delta * delta
+		sumSq += sq
+		sumCu += sq * delta
+		sumQd += sq * sq
+
+		if d := math.Abs(delta); averageIndex < 0 || d < averageDelta {
 			averageIndex = i
 			averageDelta = d
 		}
@@ -2779,36 +2788,13 @@ func summarizePopulationData(data []float64) PopulationSummary {
 		}
 	}
 
-	// Compute population variance = E[X^2] - (E[X])^2
-	variance := sumSq/nf - mean*mean
+	variance := sumSq / nf
 	stdDev := math.Sqrt(variance)
-	// Compute population skewness:
-	// thirdCentral = Σ x^3 - 3μΣ x^2 + 3μ^2Σ x - nμ^3
-	// skewness = thirdCentral / (n * σ^3)
-	var skewness float64
-	if stdDev != 0 { // zero stdDev will result in a divide by zero
-		thirdCentral := sumCu - 3*mean*sumSq + 3*mean*mean*sum - nf*mean*mean*mean
-		skewness = thirdCentral / (nf * stdDev * stdDev * stdDev)
-	}
-
-	// Compute population excess kurtosis:
-	// fourthCentral = Σ x^4
-	//                 - 4μΣ x^3
-	//                 + 6μ^2Σ x^2
-	//                 - 4μ^3Σ x
-	//                 + nμ^4
-	// kurtosis = (fourthCentral / (n * σ^4))
-	// We don't subtract 3 (excess kurtosis) in our implementation.
-	var kurtosis float64
+	var skewness, kurtosis float64
 	if variance != 0 {
-		fourthCentral := sumQd -
-			4*mean*sumCu +
-			6*mean*mean*sumSq -
-			4*mean*mean*mean*sum +
-			nf*mean*mean*mean*mean
-
-		kurtosis = fourthCentral / (nf * variance * variance)
-	} // else, all points might be the same => kurtosis is undefined
+		skewness = sumCu / (nf * stdDev * stdDev * stdDev)
+		kurtosis = sumQd / (nf * variance * variance) // Population kurtosis, not excess.
+	}
 
 	return PopulationSummary{
 		Max:               maxValue,
