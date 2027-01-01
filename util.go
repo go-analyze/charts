@@ -157,13 +157,19 @@ func FormatValueHumanizeShort(value float64, decimals int, ensureTrailingZeros b
 		return "-" + FormatValueHumanizeShort(-value, decimals, ensureTrailingZeros)
 	}
 
-	if value >= tValue {
+	// Decide on the unit after rounding, so that 999,999 becomes 1M and not 1,000k
+	multiplier := math.Pow(10, float64(max(decimals, 0)))
+	reaches := func(unit float64) bool {
+		return value >= unit || math.Round(value/(unit/kValue)*multiplier)/multiplier >= kValue
+	}
+
+	if reaches(tValue) {
 		return FormatValueHumanize(value/tValue, decimals, ensureTrailingZeros) + "T"
-	} else if value >= gValue {
+	} else if reaches(gValue) {
 		return FormatValueHumanize(value/gValue, decimals, ensureTrailingZeros) + "G"
-	} else if value >= mValue {
+	} else if reaches(mValue) {
 		return FormatValueHumanize(value/mValue, decimals, ensureTrailingZeros) + "M"
-	} else if value >= kValue {
+	} else if reaches(kValue) {
 		return FormatValueHumanize(value/kValue, decimals, ensureTrailingZeros) + "k"
 	} else {
 		return FormatValueHumanize(value, decimals, ensureTrailingZeros)
