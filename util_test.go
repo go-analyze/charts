@@ -44,6 +44,13 @@ func TestFormatValueHumanizeShort(t *testing.T) {
 	assert.Equal(t, "1.2M", FormatValueHumanizeShort(1200000.121, 2, false))
 	assert.Equal(t, "1.20M", FormatValueHumanizeShort(1200000.121, 2, true))
 
+	assert.Equal(t, "999.99k", FormatValueHumanizeShort(999990, 2, false))
+	assert.Equal(t, "1k", FormatValueHumanizeShort(999.999, 2, false))
+	assert.Equal(t, "1M", FormatValueHumanizeShort(999999, 2, false))
+	assert.Equal(t, "1.00G", FormatValueHumanizeShort(999999999, 2, true))
+	assert.Equal(t, "1T", FormatValueHumanizeShort(999600000000, 0, false))
+	assert.Equal(t, "-1M", FormatValueHumanizeShort(-999999, 2, false))
+
 	assert.Equal(t, "-1", FormatValueHumanizeShort(-1.2, 0, false))
 	assert.Equal(t, "-1.2", FormatValueHumanizeShort(-1.2, 2, false))
 	assert.Equal(t, "-1.21", FormatValueHumanizeShort(-1.21231, 2, false))
