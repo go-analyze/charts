@@ -1002,7 +1002,7 @@ func TestLineChart(t *testing.T) {
 					{120, 132, 101, 134, 190, 230, 210},
 				}, LineSeriesOption{
 					TrendLine: []SeriesTrendLine{
-						{Type: SeriesTrendTypeSMA, Period: 3, LineColor: ColorRed, DashedLine: Ptr(false)},
+						{Type: SeriesTrendTypeAverage, Period: 3, LineColor: ColorRed, DashedLine: Ptr(false)},
 					},
 				})
 				return opt
@@ -1022,7 +1022,7 @@ func TestLineChart(t *testing.T) {
 				})
 				return opt
 			},
-			pngCRC: 0xe9a03555,
+			pngCRC: 0x14c4a58c,
 		},
 		{
 			name: "trend_line_multiple",

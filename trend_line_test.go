@@ -67,7 +67,7 @@ func TestTrendLine(t *testing.T) {
 				axisRange := newTestRange(p.Height(), 6, 0.0, 6.0, 0.0, 0.0)
 				xValues := []int{50, 150, 250, 350, 450, 550}
 				trend := SeriesTrendLine{
-					Type:   SeriesTrendTypeSMA,
+					Type:   SeriesTrendTypeAverage,
 					Period: 3,
 				}
 				trendLine.add(trendLineRenderOption{
@@ -506,12 +506,26 @@ func TestMovingAverageTrend(t *testing.T) {
 			want: []float64{10, 15, 30, 60, 120, 240},
 		},
 		{
+			name:   "even_window_both_sides",
+			input:  []float64{10, 20, 40, 80, 160, 320},
+			window: 4,
+			// two values from the left, the point itself, and one from the right
+			want: []float64{15, 70.0 / 3, 37.5, 75, 150, 560.0 / 3},
+		},
+		{
 			name:   "leading_and_trailing_nulls",
 			input:  []float64{nv, 2, 3, 4, nv},
 			window: 2,
 			// Only 3 non-null points, falls back to linear trend on [2,3,4] at indices [1,2,3]
 			// slope = 1, intercept = 1, so y = 1 + x
 			want: []float64{nv, 2, 3, 4, nv},
+		},
+		{
+			name:   "window_exceeds_data",
+			input:  []float64{1, 2, 4, 8},
+			window: 10,
+			// falls back to a window of 2
+			want: []float64{1, 1.5, 3, 6},
 		},
 	}
 
@@ -560,6 +574,91 @@ func TestMovingAverageTrend(t *testing.T) {
 		result, err := movingAverageTrend(input, 1000)
 		require.NoError(t, err)
 		assert.Len(t, result, len(input))
+	})
+}
+
+func TestSimpleMovingAverageTrend(t *testing.T) {
+	t.Parallel()
+
+	nv := GetNullValue()
+	tests := []struct {
+		name   string
+		input  []float64
+		period int
+		want   []float64
+	}{
+		{
+			name:   "odd_period",
+			input:  []float64{3, 6, 12, 24, 48},
+			period: 3,
+			want:   []float64{3, 4.5, 7, 14, 28},
+		},
+		{
+			name:   "even_period",
+			input:  []float64{4, 8, 16, 32, 64},
+			period: 4,
+			want:   []float64{4, 6, 28.0 / 3, 15, 30},
+		},
+		{
+			name:   "nulls",
+			input:  []float64{nv, 2, 4, nv, 8, 16, nv},
+			period: 2,
+			// window is measured over non-null values only
+			want: []float64{nv, 2, 3, nv, 6, 12, nv},
+		},
+		{
+			name:   "period_exceeds_data",
+			input:  []float64{1, 2, 4, 8},
+			period: 10,
+			// falls back to a period of 2
+			want: []float64{1, 1.5, 3, 6},
+		},
+		{
+			name:   "single_point",
+			input:  []float64{nv, 5},
+			period: 3,
+			want:   []float64{nv, 5},
+		},
+		{
+			name:   "all_nulls",
+			input:  []float64{nv, nv},
+			period: 3,
+			want:   []float64{nv, nv},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := simpleMovingAverageTrend(tt.input, tt.period)
+			require.NoError(t, err)
+			assert.InDeltaSlice(t, tt.want, got, 1e-9)
+		})
+	}
+
+	t.Run("bollinger_middle", func(t *testing.T) {
+		for _, values := range [][]float64{
+			{5, 9, 3},
+			{5, 9, 3, 12, 7, 15, 4, 11},
+			{nv, 5, 9, nv, nv, 3, 12, 7, nv, 15, 4},
+		} {
+			for _, period := range []int{0, 2, 3, 4, 50} {
+				sma, err := simpleMovingAverageTrend(values, period)
+				require.NoError(t, err)
+				upper, err := bollingerUpperTrend(values, period)
+				require.NoError(t, err)
+				lower, err := bollingerLowerTrend(values, period)
+				require.NoError(t, err)
+
+				var compared int
+				for i := range values {
+					if upper[i] != nv {
+						assert.InDelta(t, (upper[i]+lower[i])/2, sma[i], 1e-9)
+						compared++
+					}
+				}
+				assert.Positive(t, compared)
+			}
+		}
 	})
 }
 

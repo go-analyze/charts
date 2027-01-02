@@ -361,7 +361,7 @@ func TestCandlestickChart(t *testing.T) {
 					Padding: NewBoxEqual(10),
 				}
 			},
-			pngCRC: 0x3fceea25,
+			pngCRC: 0x93fed056,
 		},
 		{
 			name: "aggregation",

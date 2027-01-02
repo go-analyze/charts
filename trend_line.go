@@ -17,7 +17,10 @@ const (
 	SeriesTrendTypeLinear SeriesTrendType = "linear"
 	// SeriesTrendTypeCubic represents a cubic polynomial (degree 3) regression trend line that fits a curved line through the data points.
 	SeriesTrendTypeCubic SeriesTrendType = "cubic"
-	// SeriesTrendTypeSMA represents a Simple Moving Average trend line that smooths data using a sliding window average.
+	// SeriesTrendTypeAverage represents a moving average trend line that smooths data using a window centered on each point.
+	SeriesTrendTypeAverage SeriesTrendType = "average"
+	// SeriesTrendTypeSMA represents a Simple Moving Average trend line, the average of each point and the values before it.
+	// With the same Period it is the middle line of the Bollinger Bands.
 	SeriesTrendTypeSMA SeriesTrendType = "sma"
 	// SeriesTrendTypeEMA represents an Exponential Moving Average trend line that gives more weight to recent data points.
 	SeriesTrendTypeEMA SeriesTrendType = "ema"
@@ -47,7 +50,7 @@ type SeriesTrendLine struct {
 	// Type specifies the trend line type, one of the SeriesTrendType* constants.
 	Type SeriesTrendType
 	// Period specifies the number of data points to consider for trend calculations.
-	// Used by moving averages (SMA, EMA), Bollinger Bands, RSI, and other indicators.
+	// Used by moving averages (Average, SMA, EMA), Bollinger Bands, RSI, and other indicators.
 	// For example, Period=20 calculates a 20-period moving average. If unset, or larger than the
 	// number of data points, a default derived from the data size is used.
 	Period int
@@ -111,8 +114,10 @@ func (t *trendLinePainter) Render() (Box, error) {
 				fitted, err = linearTrend(opt.seriesValues)
 			case SeriesTrendTypeCubic:
 				fitted, err = cubicTrend(opt.seriesValues)
-			case SeriesTrendTypeSMA:
+			case SeriesTrendTypeAverage:
 				fitted, err = movingAverageTrend(opt.seriesValues, trend.Period)
+			case SeriesTrendTypeSMA:
+				fitted, err = simpleMovingAverageTrend(opt.seriesValues, trend.Period)
 			case SeriesTrendTypeEMA:
 				fitted, err = exponentialMovingAverageTrend(opt.seriesValues, trend.Period)
 			case SeriesTrendTypeBollingerUpper:
@@ -389,7 +394,7 @@ func solveLinearSystem(mat [][]float64) ([]float64, error) {
 	return sol, nil
 }
 
-// movingAverageTrend computes a moving average over the data, preserving null positions.
+// movingAverageTrend computes a centered moving average over the data, preserving null positions.
 func movingAverageTrend(y []float64, window int) ([]float64, error) {
 	cleanData, cleanIndices := extractNonNullData(y)
 	nonNullCount := len(cleanData)
@@ -429,6 +434,20 @@ func movingAverageTrend(y []float64, window int) ([]float64, error) {
 		if count > 0 {
 			result[i] = sum / float64(count)
 		} // else, shouldn't happen
+	}
+
+	return result, nil
+}
+
+// simpleMovingAverageTrend computes a moving average over a trailing period window of non-null values,
+// preserving null positions. Positions before the window is filled average the values available so far.
+func simpleMovingAverageTrend(y []float64, period int) ([]float64, error) {
+	cleanData, cleanIndices := extractNonNullData(y)
+	result := newNullValues(len(y))
+	period = resolveTrendPeriod(period, len(cleanData))
+
+	for i, idx := range cleanIndices {
+		result[idx] = chartdraw.MeanFloat64(cleanData[max(0, i-period+1) : i+1]...)
 	}
 
 	return result, nil

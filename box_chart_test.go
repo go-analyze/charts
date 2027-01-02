@@ -384,7 +384,7 @@ func TestBoxChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0x90f4e7a4,
+			pngCRC: 0xf286e02b,
 		},
 		{
 			name: "value_formatter",
