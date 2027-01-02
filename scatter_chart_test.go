@@ -477,7 +477,7 @@ func TestScatterChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0x76c2d1e2,
+			pngCRC: 0x17ef31cc,
 		},
 		{
 			name: "with_conditional_labels",

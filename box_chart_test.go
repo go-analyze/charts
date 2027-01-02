@@ -217,7 +217,7 @@ func TestBoxChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0x5d95374a,
+			pngCRC: 0x34448658,
 		},
 		{
 			name: "dual_axis",
@@ -384,7 +384,7 @@ func TestBoxChart(t *testing.T) {
 				}
 				return opt
 			},
-			pngCRC: 0x71aa176b,
+			pngCRC: 0xf286e02b,
 		},
 		{
 			name: "value_formatter",

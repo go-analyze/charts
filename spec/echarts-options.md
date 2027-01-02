@@ -327,7 +327,7 @@ The indicators are converted into the library's native radar indicator objects.
 | `barGap`               | string \| number | Spacing between grouped bars (ECharts default 30%), mapped to the library's bar margin ratio. Percent only; other forms are ignored. |
 | `barCategoryGap`       | string \| number | No library counterpart; accepted but ignored. Bar width wins when both width and gap are present.              |
 | `smooth`               | bool \| number | Line smoothing. Boolean true selects the default tension (0.5), numeric 0-1 maps directly and clamps at 1. Stacked lines ignore smoothing. |
-| `trendLine`            | array<object>  | Dialect field (Apache ECharts has no native trend lines). `{type, period, ...style}` entries supporting `linear`, `cubic`, `sma`, `ema`, `bollinger_upper`, `bollinger_lower`, `rsi` for line, scatter, and candlestick. Applies to close price for candlestick. |
+| `trendLine`            | array<object>  | Dialect field (Apache ECharts has no native trend lines). `{type, period, ...style}` entries supporting `linear`, `cubic`, `average`, `sma`, `ema`, `bollinger_upper`, `bollinger_lower`, `rsi` for line, scatter, and candlestick. Applies to close price for candlestick. |
 
 ### Series type vocabulary
 
