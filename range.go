@@ -1055,14 +1055,6 @@ func (r axisRange) getRestHeight(value float64) int {
 	return r.size - r.getHeight(value)
 }
 
-// getHeightDelta returns the signed pixel span of a value delta, proportional to the range span.
-func (r axisRange) getHeightDelta(delta float64) int {
-	if r.max <= r.min {
-		return 0
-	}
-	return int(delta / (r.max - r.min) * float64(r.size))
-}
-
 // valuePosition returns the pixel offset (along the axis) of value, respecting r.reversed.
 // Prefer this over getHeight when drawing at a position rather than measuring a magnitude.
 func (r axisRange) valuePosition(value float64) int {

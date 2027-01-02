@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400"><path d="M 0 0
+L 600 0
+L 600 400
+L 0 400
+L 0 0" style="stroke:none;fill:white"/><text x="19" y="26" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">400</text><text x="19" y="81" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">350</text><text x="19" y="137" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">300</text><text x="19" y="192" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">250</text><text x="19" y="248" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">200</text><text x="19" y="303" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">150</text><text x="19" y="359" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">100</text><path d="M 53 20
+L 580 20" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 75
+L 580 75" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 131
+L 580 131" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 187
+L 580 187" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 243
+L 580 243" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 53 299
+L 580 299" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 57 355
+L 580 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 57 360
+L 57 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 187 360
+L 187 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 318 360
+L 318 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 449 360
+L 449 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 580 360
+L 580 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><text x="117" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">1</text><text x="247" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">2</text><text x="378" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">3</text><text x="509" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">4</text><path d="M 67 333
+L 177 333
+L 177 355
+L 67 355
+L 67 333" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 197 320
+L 307 320
+L 307 355
+L 197 355
+L 197 320" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 328 354
+L 438 354
+L 438 355
+L 328 355
+L 328 354" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 459 318
+L 569 318
+L 569 355
+L 459 355
+L 459 318" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 67 87
+L 177 87
+L 177 333
+L 67 333
+L 67 87" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 197 117
+L 307 117
+L 307 320
+L 197 320
+L 197 117" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 328 141
+L 438 141
+L 438 354
+L 328 354
+L 328 141" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 459 56
+L 569 56
+L 569 318
+L 459 318
+L 459 56" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 510.38 48.52
+A 14 14 0 1 1 517.62 48.52
+L 514 35
+Z" style="stroke:none;fill:rgb(211,211,211)"/><path d="M 500 35
+Q514,70 528,35
+Z" style="stroke:none;fill:rgb(211,211,211)"/><text x="503" y="40" style="stroke:none;fill:rgb(70,70,70);font-size:13.3px;font-family:'Roboto Medium',sans-serif">368</text><circle cx="60" cy="56" r="3" style="stroke-width:1;stroke:rgb(211,211,211);fill:rgb(211,211,211)"/><path stroke-dasharray="4, 2" d="M 66 56
+L 562 56" style="stroke-width:1;stroke:rgb(211,211,211);fill:none"/><path stroke-dasharray="4, 2" d="M 562 51
+L 578 56
+L 562 61
+L 567 56
+L 562 51" style="stroke-width:1;stroke:rgb(211,211,211);fill:rgb(211,211,211)"/><text x="580" y="61" style="stroke:none;fill:rgb(70,70,70);font-size:13.3px;font-family:'Roboto Medium',sans-serif">368</text></svg>

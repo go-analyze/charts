@@ -254,7 +254,7 @@ func TestBarChart(t *testing.T) {
 		{
 			name:        "stack_series",
 			makeOptions: makeFullBarChartStackedOption,
-			pngCRC:      0x8f3f3642,
+			pngCRC:      0xb0abc8d9,
 		},
 		{
 			name: "stack_series_capped_bar",
@@ -274,7 +274,7 @@ func TestBarChart(t *testing.T) {
 				opt.Legend.Show = Ptr(false)
 				return opt
 			},
-			pngCRC: 0xa1b5f660,
+			pngCRC: 0x138b65f7,
 		},
 		{
 			name: "stack_series_global_mark_point",
@@ -297,7 +297,7 @@ func TestBarChart(t *testing.T) {
 				opt.Legend.Show = Ptr(false)
 				return opt
 			},
-			pngCRC: 0xcd381eeb,
+			pngCRC: 0x2f3a160a,
 		},
 		{
 			name: "stack_series_simple",
@@ -330,7 +330,7 @@ func TestBarChart(t *testing.T) {
 				opt.Legend.Show = Ptr(false)
 				return opt
 			},
-			pngCRC: 0xd2bbd8a5,
+			pngCRC: 0x98401b9,
 		},
 		{
 			name: "empty_series",
@@ -364,7 +364,7 @@ func TestBarChart(t *testing.T) {
 				opt.SeriesList[0].Values[3] = GetNullValue()
 				return opt
 			},
-			pngCRC: 0x8bd0d4fd,
+			pngCRC: 0x4cfa4d6b,
 		},
 		{
 			name: "stack_series_global_mark_point_null_last",
@@ -380,7 +380,7 @@ func TestBarChart(t *testing.T) {
 				opt.Legend.Show = Ptr(false)
 				return opt
 			},
-			pngCRC: 0x3dff262e,
+			pngCRC: 0x893d70e7,
 		},
 		{
 			name: "stack_series_global_mark_point_null_series",
@@ -396,7 +396,7 @@ func TestBarChart(t *testing.T) {
 				opt.Legend.Show = Ptr(false)
 				return opt
 			},
-			pngCRC: 0x75bb6a49,
+			pngCRC: 0x68e03213,
 		},
 		{
 			name: "stack_series_all_secondary_axis",
@@ -424,7 +424,7 @@ func TestBarChart(t *testing.T) {
 				opt.ValueAxis = append(opt.ValueAxis, opt.ValueAxis[0])
 				return opt
 			},
-			pngCRC: 0xe3ef4961,
+			pngCRC: 0x42c0eda7,
 		},
 		{
 			name: "stack_series_single_secondary",
@@ -474,7 +474,7 @@ func TestBarChart(t *testing.T) {
 				opt.CategoryAxis.Labels = []string{"A", "B", "C", "D", "E", "F", "G", "H"}
 				return opt
 			},
-			pngCRC: 0xf4284353,
+			pngCRC: 0x47b3d7e0,
 		},
 		{
 			name: "stack_series_all_negative",
@@ -487,7 +487,7 @@ func TestBarChart(t *testing.T) {
 				opt.CategoryAxis.Labels = []string{"A", "B", "C", "D", "E", "F", "G", "H"}
 				return opt
 			},
-			pngCRC: 0x56b30499,
+			pngCRC: 0x866cbf3d,
 		},
 		{
 			name: "rounded_caps_negative",
@@ -551,6 +551,27 @@ func TestBarChart(t *testing.T) {
 				return opt
 			},
 			pngCRC: 0xe1d31bee,
+		},
+		{
+			name: "stack_series_axis_above_zero",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{120, 132, 101, 134}, {220, 182, 191, 234}})
+				opt.StackSeries = Ptr(true)
+				opt.SeriesList[1].MarkPoint.AddGlobalPoints(SeriesMarkTypeMax)
+				opt.SeriesList[1].MarkLine.AddGlobalLines(SeriesMarkTypeMax)
+				return opt
+			},
+			pngCRC: 0x741b2de2,
+		},
+		{
+			name: "stack_series_axis_below_zero",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{-120, -132, -101, -134}, {-220, -182, -191, -234}})
+				opt.StackSeries = Ptr(true)
+				opt.ValueAxis[0].Max = Ptr(-50.0)
+				return opt
+			},
+			pngCRC: 0x404f0c80,
 		},
 	}
 
@@ -1009,7 +1030,7 @@ func TestBarChartHorizontal(t *testing.T) {
 		{
 			name:        "stack_series",
 			makeOptions: makeFullHorizontalBarStackedOption,
-			pngCRC:      0xf3227c9a,
+			pngCRC:      0xa16e6e8d,
 		},
 		{
 			name: "stack_series_simple",
@@ -1034,7 +1055,7 @@ func TestBarChartHorizontal(t *testing.T) {
 				opt.Legend.Show = Ptr(false)
 				return opt
 			},
-			pngCRC: 0x5c06be7,
+			pngCRC: 0x5c02663e,
 		},
 		{
 			name: "empty_series",
@@ -1124,7 +1145,7 @@ func TestBarChartHorizontal(t *testing.T) {
 				opt.SeriesList[1].Values[3] = GetNullValue()
 				return opt
 			},
-			pngCRC: 0x73ac3e1,
+			pngCRC: 0x5576d1f6,
 		},
 		{
 			name: "stack_series_global_mark_point_null_last",
@@ -1214,7 +1235,7 @@ func TestBarChartHorizontal(t *testing.T) {
 				opt.CategoryAxis.Labels = []string{"A", "B", "C", "D", "E", "F", "G", "H"}
 				return opt
 			},
-			pngCRC: 0xfecbb170,
+			pngCRC: 0xd5508d0e,
 		},
 		{
 			name: "rounded_caps_negative",
@@ -1270,6 +1291,28 @@ func TestBarChartHorizontal(t *testing.T) {
 				return opt
 			},
 			pngCRC: 0xe8a57a85,
+		},
+		{
+			name: "stack_series_axis_above_zero",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{120, 132, 101, 134}, {220, 182, 191, 234}})
+				opt.Horizontal = true
+				opt.StackSeries = Ptr(true)
+				opt.SeriesList[1].MarkPoint.AddGlobalPoints(SeriesMarkTypeMax)
+				return opt
+			},
+			pngCRC: 0x2fc64794,
+		},
+		{
+			name: "stack_series_axis_above_zero_reversed",
+			makeOptions: func() BarChartOption {
+				opt := NewBarChartOptionWithData([][]float64{{120, 132, 101, 134}, {220, 182, 191, 234}})
+				opt.Horizontal = true
+				opt.StackSeries = Ptr(true)
+				opt.CategoryAxis.Position = PositionRight
+				return opt
+			},
+			pngCRC: 0x654293c,
 		},
 	}
 

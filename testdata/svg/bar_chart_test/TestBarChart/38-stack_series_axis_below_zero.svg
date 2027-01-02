@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 400"><path d="M 0 0
+L 600 0
+L 600 400
+L 0 400
+L 0 0" style="stroke:none;fill:white"/><text x="51" y="26" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-50</text><text x="28" y="63" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-88.89</text><text x="19" y="100" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-127.78</text><text x="19" y="137" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-166.67</text><text x="19" y="174" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-205.56</text><text x="19" y="211" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-244.44</text><text x="19" y="248" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-283.33</text><text x="19" y="285" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-322.22</text><text x="19" y="322" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-361.11</text><text x="42" y="359" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">-400</text><path d="M 81 20
+L 580 20" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 57
+L 580 57" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 94
+L 580 94" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 131
+L 580 131" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 168
+L 580 168" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 206
+L 580 206" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 243
+L 580 243" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 280
+L 580 280" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 81 317
+L 580 317" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 85 355
+L 580 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 85 360
+L 85 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 208 360
+L 208 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 332 360
+L 332 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 456 360
+L 456 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><path d="M 580 360
+L 580 355" style="stroke-width:1;stroke:rgb(110,112,121);fill:none"/><text x="141" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">1</text><text x="265" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">2</text><text x="389" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">3</text><text x="513" y="378" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">4</text><path d="M 95 20
+L 198 20
+L 198 87
+L 95 87
+L 95 20" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 218 20
+L 321 20
+L 321 99
+L 218 99
+L 218 20" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 342 20
+L 445 20
+L 445 69
+L 342 69
+L 342 20" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 466 20
+L 569 20
+L 569 101
+L 466 101
+L 466 20" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 95 87
+L 198 87
+L 198 298
+L 95 298
+L 95 87" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 218 99
+L 321 99
+L 321 273
+L 218 273
+L 218 99" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 342 69
+L 445 69
+L 445 252
+L 342 252
+L 342 69" style="stroke:none;fill:rgb(145,204,117)"/><path d="M 466 101
+L 569 101
+L 569 325
+L 466 325
+L 466 101" style="stroke:none;fill:rgb(145,204,117)"/></svg>

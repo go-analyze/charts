@@ -218,8 +218,8 @@ func (b *barChart) renderVerticalBars(result *defaultRenderResult) (Box, error) 
 	barSize := opt.BarSize
 	var margin, barMargin, barWidth int
 	// diverging stacks: positive values accumulate above the baseline, negative values below
-	var accumulatedPos, accumulatedNeg []int // signed pixel offsets from the baseline
-	var barLanes []int                       // bar lane per series when stacked
+	var accumulatedPos, accumulatedNeg []float64 // summed values, not pixels, as the axis may start past zero
+	var barLanes []int                           // bar lane per series when stacked
 	if stackedSeries {
 		var barCount int
 		barLanes, barCount = stackedBarLanes(opt.SeriesList)
@@ -229,8 +229,8 @@ func (b *barChart) renderVerticalBars(result *defaultRenderResult) (Box, error) 
 		}
 		margin, barMargin, barWidth = calculateGroupMarginsAndSize(barCount, width,
 			resolveBarSizePixels(barSize, width, barCount), resolveBarMarginPixels(configuredMargin, width))
-		accumulatedPos = make([]int, result.categoryAxisRange.divideCount)
-		accumulatedNeg = make([]int, result.categoryAxisRange.divideCount)
+		accumulatedPos = make([]float64, result.categoryAxisRange.divideCount)
+		accumulatedNeg = make([]float64, result.categoryAxisRange.divideCount)
 	} else {
 		margin, barMargin, barWidth = calculateGroupMarginsAndSize(seriesCount, width,
 			resolveBarSizePixels(barSize, width, seriesCount), resolveBarMarginPixels(opt.BarMargin, width))
@@ -297,10 +297,9 @@ func (b *barChart) renderVerticalBars(result *defaultRenderResult) (Box, error) 
 				if negativeBar {
 					acc = accumulatedNeg
 				}
-				h := yRange.getHeightDelta(item)
-				top = basePx - (acc[j] + h)
-				bottom = basePx - acc[j]
-				acc[j] += h
+				bottom = yRange.getRestHeight(acc[j])
+				acc[j] += item
+				top = yRange.getRestHeight(acc[j])
 				if top > bottom {
 					top, bottom = bottom, top
 				}
@@ -465,7 +464,7 @@ func (b *barChart) renderVerticalBars(result *defaultRenderResult) (Box, error) 
 					}
 					globalPoints[j] = Point{
 						X: x + (barWidth >> 1),
-						Y: basePx - edge,
+						Y: yRange.getRestHeight(edge),
 					}
 				}
 				markPointPainter.add(markPointRenderOption{
@@ -541,22 +540,18 @@ func (b *barChart) renderHorizontalBars(result *defaultRenderResult) (Box, error
 	// TODO - propagate per-axis reversed flag once horizontal bars support multiple value axes
 	xRange := result.valueAxisRanges[0]
 	reversed := xRange.reversed // bars grow from the right when the category axis is on the right
-	// baselineX is the pixel of the zero value, clamped to the axis range; dir is the direction bars grow.
+	// baselineX is the pixel of the zero value, clamped to the axis range.
 	baselineValue := max(min(0.0, xRange.max), xRange.min)
 	baselineX := xRange.valuePosition(baselineValue)
-	dir := 1
-	if reversed {
-		dir = -1
-	}
 	barSize := opt.BarSize
 
 	// if stacking, keep track of accumulated widths for each data index (after the "reverse" logic).
 	// diverging stacks: positive values accumulate past the baseline, negative values behind it
-	var accumulatedPos, accumulatedNeg []int // signed pixel offsets from the baseline
+	var accumulatedPos, accumulatedNeg []float64 // summed values, not pixels, as the axis may start past zero
 	var margin, barMargin, barHeight int
 	if stackedSeries {
-		accumulatedPos = make([]int, yRange.divideCount)
-		accumulatedNeg = make([]int, yRange.divideCount)
+		accumulatedPos = make([]float64, yRange.divideCount)
+		accumulatedNeg = make([]float64, yRange.divideCount)
 		margin, _, barHeight = calculateGroupMarginsAndSize(1, height,
 			resolveBarSizePixels(barSize, height, 1), nil)
 	} else {
@@ -611,10 +606,9 @@ func (b *barChart) renderHorizontalBars(result *defaultRenderResult) (Box, error
 				if negativeBar {
 					acc = accumulatedNeg
 				}
-				w := xRange.getHeightDelta(item)
-				stackBase = baselineX + dir*acc[reversedJ]
-				acc[reversedJ] += w
-				tipX = stackBase + dir*w
+				stackBase = xRange.valuePosition(acc[reversedJ])
+				acc[reversedJ] += item
+				tipX = xRange.valuePosition(acc[reversedJ])
 			} else {
 				// Offset each series in its own lane
 				if index != 0 {
@@ -785,7 +779,7 @@ func (b *barChart) renderHorizontalBars(result *defaultRenderResult) (Box, error
 						globalRotations[j] = markPointRotation
 					}
 					globalPoints[j] = Point{
-						X: baselineX + dir*edge,
+						X: xRange.valuePosition(edge),
 						Y: y + (barHeight >> 1),
 					}
 				}
