@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 340"><path d="M 0 0
+L 400 0
+L 400 340
+L 0 340
+L 0 0" style="stroke:none;fill:white"/><text x="19" y="315" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">1</text><text x="109" y="315" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">0.5</text><text x="199" y="315" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">0</text><text x="289" y="315" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">0.5</text><text x="370" y="315" style="stroke:none;fill:rgb(70,70,70);font-size:16px;font-family:'Roboto Medium',sans-serif">1</text><path d="M 110 20
+L 110 292" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 200 20
+L 200 292" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 290 20
+L 290 292" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 380 20
+L 380 292" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/><path d="M 74 30
+L 325 30
+L 325 81
+L 74 81
+L 74 30" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 30 81
+L 369 81
+L 369 132
+L 30 132
+L 30 81" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 20 132
+L 380 132
+L 380 183
+L 20 183
+L 20 132" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 30 183
+L 369 183
+L 369 234
+L 30 234
+L 30 183" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 74 234
+L 325 234
+L 325 286
+L 74 286
+L 74 234" style="stroke:none;fill:rgb(84,112,198)"/><path d="M 200 30
+L 200 286" style="stroke-width:1;stroke:rgb(224,230,242);fill:none"/></svg>
